@@ -64,7 +64,6 @@
       <change afterPath="$PROJECT_DIR$/modules/gestion_trajets/admin.py" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/modules/gestion_trajets/apps.py" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/modules/gestion_trajets/models.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/modules/gestion_trajets/templates/gestion_trajets/index.html" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/modules/gestion_trajets/tests.py" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/modules/gestion_trajets/urls.py" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/modules/gestion_trajets/views.py" afterDir="false" />
@@ -87,9 +86,9 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 8
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
   <component name="ProjectId" id="2n4BhuLAHMKK1Acrvk77RNb3eQT" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
@@ -101,7 +100,7 @@
     "Django Server.metro_manager.executor": "Run",
     "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "main",
     "last_opened_file_path": "C:/Users/hemis/OneDrive/Bureau/SofwareEngineering/metro_manager/gestion_personnels/templates",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -171,6 +170,7 @@
       <option name="presentableId" value="Default" />
       <updated>1728222591764</updated>
       <workItem from="1728222594280" duration="8274000" />
+      <workItem from="1728244646476" duration="319000" />
     </task>
     <servers />
   </component>
