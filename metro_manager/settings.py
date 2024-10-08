@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'modules.gestion_des_stations',
     'modules.gestion_abonnements',
     'app_models' ,
+    'shared'
 ]
 
 MIDDLEWARE = [
@@ -64,7 +65,7 @@ ROOT_URLCONF = 'metro_manager.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -93,6 +94,7 @@ DATABASES = {
         'PORT': '15039',  # Default MySQL port
     }
 }
+
 
 
 # Password validation
@@ -129,7 +131,14 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
-STATIC_URL = 'static/'
+# URL to access static files
+STATIC_URL = '/static/'
+
+# Directory for storing your static files during development
+STATICFILES_DIRS = [BASE_DIR / "static"]
+
+# Directory where static files will be collected when running 'collectstatic'
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field

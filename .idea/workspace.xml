@@ -5,8 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="04ecc050-ab1b-4935-8eda-ffe85b0b3c7b" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app_models/example.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/admin.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/apps.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/models.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/templates/shared/dashboard.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/templates/shared/index.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/tests.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/urls.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/views.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/admin/base.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/metro_manager/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/metro_manager/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/metro_manager/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/metro_manager/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/modules/gestion_trajets/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/modules/gestion_trajets/views.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,6 +33,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Python Script" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -37,33 +51,36 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
     "Django Server.metro_manager.executor": "Run",
     "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "django.template.preview.state": "SHOW_EDITOR_AND_PREVIEW",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/hemis/OneDrive/Bureau/SofwareEngineering/metro_manager/gestion_personnels/templates",
+    "last_opened_file_path": "C:/Users/hemis/OneDrive/Bureau/SofwareEngineering/metro_manager/shared",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\shared" />
       <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\gestion_personnels\templates" />
       <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\gestion_trajets" />
       <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\gestion_reclamations" />
       <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\gestion_personnels" />
-      <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\gestion_metro" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\templates\admin" />
+      <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\static\admin" />
+      <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\modules\gestion_trajets\templates\gestion_trajets" />
+      <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\static" />
       <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager" />
-      <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\metro_manager" />
-      <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\modules" />
-      <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\gestion_personnels\templates\gestion_personnels" />
-      <recent name="C:\Users\hemis\OneDrive\Bureau\SofwareEngineering\metro_manager\gestion_metro\templates" />
     </key>
   </component>
   <component name="RunManager">
@@ -111,6 +128,11 @@
       <updated>1728222591764</updated>
       <workItem from="1728222594280" duration="8274000" />
       <workItem from="1728244646476" duration="1373000" />
+      <workItem from="1728307057561" duration="912000" />
+      <workItem from="1728327995382" duration="2396000" />
+      <workItem from="1728395861878" duration="248000" />
+      <workItem from="1728396118135" duration="419000" />
+      <workItem from="1728401256745" duration="2047000" />
     </task>
     <servers />
   </component>
