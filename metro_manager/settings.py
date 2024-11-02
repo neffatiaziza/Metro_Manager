@@ -84,14 +84,20 @@ WSGI_APPLICATION = 'metro_manager.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
+#DATABASES = {
+#'default': {
+#    'ENGINE': 'django.db.backends.mysql',
+#    'NAME': 'espritmetro',  # Name of your database
+#    'USER': 'avnadmin',  # Your MySQL username
+#    'PASSWORD': 'AVNS_eK3nCfX88uXpEDUlBXS',  # Your MySQL password
+#    'HOST': 'esprit-metro-project-hemissiyassine-0019.e.aivencloud.com',  # Set to 'localhost' or the address of your database server
+#    'PORT': '15039',  # Default MySQL port
+#}
+#}
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'espritmetro',  # Name of your database
-        'USER': 'avnadmin',  # Your MySQL username
-        'PASSWORD': 'AVNS_eK3nCfX88uXpEDUlBXS',  # Your MySQL password
-        'HOST': 'esprit-metro-project-hemissiyassine-0019.e.aivencloud.com',  # Set to 'localhost' or the address of your database server
-        'PORT': '15039',  # Default MySQL port
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
@@ -144,3 +150,4 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+AUTH_USER_MODEL = 'app_models.Client'
