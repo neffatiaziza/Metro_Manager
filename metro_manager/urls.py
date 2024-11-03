@@ -21,11 +21,11 @@ from django.urls import path, include
 urlpatterns = [
     path('', include('shared.urls')),
     path('admin/', admin.site.urls),
-    path('abonnements/', include('modules.gestion_abonnements.urls')),
-    path('metro/', include('modules.gestion_metro.urls')),
-    path('clients/', include('modules.gestion_clients.urls')),
-    path('trajets/', include('modules.gestion_trajets.urls')),
-    path('personnels/', include('modules.gestion_personnels.urls')),
-    path('stations/', include('modules.gestion_des_stations.urls')),
-    path('reclamations/', include('modules.gestion_reclamations.urls')),
+    path('abonnements/', include('gestion_abonnements.urls')),
+    path('metro/', include('gestion_metro.urls')),
+    path('clients/', include('gestion_clients.urls')),
+    path('trajets/', include('gestion_trajets.urls')),
+    path('personnels/', include('gestion_personnels.urls')),
+    path('stations/', include('gestion_des_stations.urls')),
+    path('reclamations/', include('gestion_reclamations.urls')),
 ]

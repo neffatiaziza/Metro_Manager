@@ -31,7 +31,13 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-
+    'gestion_clients',
+    'gestion_reclamations',
+    'gestion_personnels',
+    'gestion_trajets',
+    'gestion_metro',
+    'gestion_des_stations',
+    'gestion_abonnements',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -39,14 +45,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    'modules.gestion_reclamations',
-    'modules.gestion_personnels',
-    'modules.gestion_trajets',
-    'modules.gestion_metro',
-    'modules.gestion_clients',
-    'modules.gestion_des_stations',
-    'modules.gestion_abonnements',
-    'app_models' ,
+
+    
     'shared'
 ]
 
@@ -150,4 +150,4 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-AUTH_USER_MODEL = 'app_models.Client'
+AUTH_USER_MODEL = 'gestion_clients.AppClient'
