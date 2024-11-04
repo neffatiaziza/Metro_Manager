@@ -1,0 +1,6 @@
+<form action="{% url 'delete_reclamation' reclamation.id %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette réclamation ?');" class="btn btn-danger">
+        Supprimer
+    </button>
+</form>
