@@ -33,6 +33,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     'jazzmin',
     'gestion_clients',
+    'widget_tweaks',
     'gestion_reclamations',
     'gestion_personnels',
     'gestion_trajets',
