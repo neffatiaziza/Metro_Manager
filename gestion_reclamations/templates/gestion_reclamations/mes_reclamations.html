@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Mes réclamations</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Description</th>
+                <th>État</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reclamation in reclamations %}
+                <tr>
+                    <td>{{ reclamation.get_type_reclamation_display }}</td>
+                    <td>{{ reclamation.description }}</td>
+                    <td>{{ reclamation.get_etat_display }}</td>
+                    <td>{{ reclamation.date_created }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">Aucune réclamation trouvée.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
