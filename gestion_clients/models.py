@@ -18,7 +18,7 @@ class AppClient(AbstractUser):
             )
         ]
     )  
-    adress = models.CharField(max_length=50, default='',validators=[RegexValidator(regex='^[a-zA-Z0-9]*$', message='Adress must contain only letters')])
+    adress = models.CharField(max_length=50, default='',validators=[RegexValidator(regex='^[a-zA-Z]*$', message='Adress must contain only letters')])
     date_created = models.DateTimeField(default=timezone.now)
     
     USERNAME_FIELD = "username"
