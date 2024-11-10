@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'gestion_personnels',
     'gestion_trajets',
     'gestion_metro',
+    'gestion_conge',
     'gestion_des_stations',
     'gestion_abonnements',
     'django.contrib.admin',
