@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /******* Customized Bootstrap ********/
 
 $primary: #003A66;
@@ -29,4 +30,37 @@ $link-decoration: none;
 
 $enable-negative-margins: true;
 
+=======
+/******* Customized Bootstrap ********/
+
+$primary: #003A66;
+$secondary: #E02454;
+$light: #F0F5FB;
+$dark: #003A66;
+
+$font-family-base: 'Open Sans', sans-serif;
+
+$headings-font-family: 'Poppins', sans-serif;
+
+$body-color: #7a8a9e;
+
+$headings-color: $dark;
+
+$headings-font-weight: 500;
+
+$display-font-weight: 700;
+
+$enable-responsive-font-sizes: true;
+
+$border-radius: 10px;
+
+$border-radius-sm: $border-radius;
+
+$border-radius-lg: $border-radius;
+
+$link-decoration: none;
+
+$enable-negative-margins: true;
+
+>>>>>>> aa1e06e806bf82568ff0cdca37af21690ba9919e
 @import "bootstrap/scss/bootstrap";

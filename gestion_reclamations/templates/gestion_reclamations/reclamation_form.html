@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 
+<<<<<<< HEAD
 {% block css %}
 <style>
     .container {
@@ -142,4 +143,14 @@
     <!-- Retour à mes réclamations -->
     <a href="{% url 'reclamations_mes_reclamations' %}" class="back-button">Retour à mes réclamations</a>
 </div>
+=======
+{% block content %}
+  <h2>Modifier la réclamation</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer les modifications</button>
+    <a href="{% url 'reclamations-list' %}">Annuler</a>
+  </form>
+>>>>>>> aa1e06e806bf82568ff0cdca37af21690ba9919e
 {% endblock %}
