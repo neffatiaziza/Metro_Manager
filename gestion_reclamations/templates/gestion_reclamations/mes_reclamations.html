@@ -1,6 +1,5 @@
 {% extends 'base.html' %}
 
-<<<<<<< HEAD
 {% block css %}
 <style>
     .container {
@@ -78,29 +77,19 @@
 <div class="container mt-5">
     <h2>Liste des réclamations</h2>
     <table class="table table-bordered">
-=======
-{% block content %}
-    <h2>Mes réclamations</h2>
-    <table class="table">
->>>>>>> aa1e06e806bf82568ff0cdca37af21690ba9919e
         <thead>
             <tr>
                 <th>Type</th>
                 <th>Description</th>
                 <th>État</th>
-<<<<<<< HEAD
                 <th>Réponse</th>
                 <th>Photo</th>
                 <th>Date de dépôt</th>
                 <th>Actions</th>
-=======
-                <th>Date</th>
->>>>>>> aa1e06e806bf82568ff0cdca37af21690ba9919e
             </tr>
         </thead>
         <tbody>
             {% for reclamation in reclamations %}
-<<<<<<< HEAD
             <tr>
                 <td>{{ reclamation.get_type_reclamation_display }}</td>
                 <td>{{ reclamation.description }}</td>
@@ -136,19 +125,4 @@
         </tbody>
     </table>
 </div>
-=======
-                <tr>
-                    <td>{{ reclamation.get_type_reclamation_display }}</td>
-                    <td>{{ reclamation.description }}</td>
-                    <td>{{ reclamation.get_etat_display }}</td>
-                    <td>{{ reclamation.date_created }}</td>
-                </tr>
-            {% empty %}
-                <tr>
-                    <td colspan="4">Aucune réclamation trouvée.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
->>>>>>> aa1e06e806bf82568ff0cdca37af21690ba9919e
 {% endblock %}

@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 """
 ASGI config for metro_manager project.
 
@@ -15,21 +14,3 @@ from django.core.asgi import get_asgi_application
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'metro_manager.settings')
 
 application = get_asgi_application()
-=======
-"""
-ASGI config for metro_manager project.
-
-It exposes the ASGI callable as a module-level variable named ``application``.
-
-For more information on this file, see
-https://docs.djangoproject.com/en/4.2/howto/deployment/asgi/
-"""
-
-import os
-
-from django.core.asgi import get_asgi_application
-
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'metro_manager.settings')
-
-application = get_asgi_application()
->>>>>>> aa1e06e806bf82568ff0cdca37af21690ba9919e
