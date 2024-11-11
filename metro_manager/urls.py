@@ -27,5 +27,6 @@ urlpatterns = [
     path('trajets/', include('gestion_trajets.urls')),
     path('personnels/', include('gestion_personnels.urls')),
     path('stations/', include('gestion_des_stations.urls')),
+    path('conge/', include('gestion_conge.urls')),
     path('reclamations/', include('gestion_reclamations.urls')),
 ]

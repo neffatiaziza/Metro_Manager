@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Mes conge</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Durée (jours)</th>
+                <th>Date de congé</th>
+                <th>Cause</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for conge in conges %}
+                <tr>
+                    <td>{{ conge.get_type_conge_display }}</td>  <!-- Type of leave -->
+                    <td>{{ conge.description }}</td>              <!-- Description -->
+                    <td>{{ conge.duree }}</td>                     <!-- Duration -->
+                    <td>{{ conge.date_conge }}</td>                <!-- Leave date -->
+                    <td>{{ conge.cause }}</td>                     <!-- Cause -->
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">Aucun congé trouvé.</td>  <!-- Message when no leave is found -->
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
