@@ -16,7 +16,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('', include('shared.urls')),
@@ -28,4 +29,4 @@ urlpatterns = [
     path('personnels/', include('gestion_personnels.urls')),
     path('stations/', include('gestion_des_stations.urls')),
     path('reclamations/', include('gestion_reclamations.urls')),
-]
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) 
