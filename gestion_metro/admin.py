@@ -3,14 +3,14 @@ from .models import Metro
 
 class MetroAdmin(admin.ModelAdmin):
     search_fields=['numero_metro',]
-    list_display = ('numero_metro', 'etat', 'day','time','station','station_arrivee','message') 
-    list_filter = ['etat','station']
+    list_display = ('numero_metro', 'etat', 'day','time','departure_station','arrival_station','message') 
+    list_filter = ['etat','departure_station','arrival_station']
     list_editable = ('message','day','time',)
     list_per_page = 4
     
     fieldsets = (
     ('Metro Information', {
-        'fields': ('numero_metro', 'station', 'etat')
+        'fields': ('numero_metro', 'departure_station','arrival_station', 'etat')
     }),
     ('Schedule and Message', {
         'fields': ('day','time','message')
