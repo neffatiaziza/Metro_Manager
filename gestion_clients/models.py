@@ -1,15 +1,24 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser, Group, Permission
 from django.utils import timezone
+from django.core.validators import RegexValidator, MinLengthValidator
 
 class AppClient(AbstractUser):
-    username = models.CharField(unique=True, max_length=255)
-    last_name = models.CharField(max_length=250)
-    first_name = models.CharField(max_length=250)
-    email = models.EmailField(unique=True)
-    phone = models.CharField(max_length=15)
-    password = models.CharField(max_length=128, default='')  
-    adress = models.CharField(max_length=128, default='')
+    username = models.CharField(unique=True, max_length=50,validators=[RegexValidator(regex='^[a-zA-Z0-9]*$', message='Username must be alphanumeric ! ')])
+    last_name = models.CharField(max_length=50,validators=[RegexValidator(regex='^[a-zA-Z]*$', message='Last name must contain only letters')])
+    first_name = models.CharField(max_length=50,validators=[RegexValidator(regex='^[a-zA-Z]*$', message='First name must contain only letters')])
+    email = models.EmailField(unique=True,max_length=255,validators=[RegexValidator(regex=r'^[\w\.-]+@[\w\.-]+\.[a-zA-Z]{2,}$', message='The email must be in the format @%.com')])
+    phone = models.CharField(max_length=8,validators=[RegexValidator(regex='^\d{8}$', message='The phone number must contain exactly 8 digits')])
+    password = models.CharField(max_length=128, default='',
+        validators=[
+            MinLengthValidator(6, message='Password must contain at least 6 characters'),
+            RegexValidator(
+                regex=r'^(?=.*[0-9])(?=.*[#@$!%*?&])[A-Za-z0-9#@$!%*?&]{6,}$',
+                message='The password must contain at least one number and a symbol like #, @, $'
+            )
+        ]
+    )  
+    adress = models.CharField(max_length=50, default='',validators=[RegexValidator(regex='^[a-zA-Z]*$', message='Adress must contain only letters')])
     date_created = models.DateTimeField(default=timezone.now)
     
     USERNAME_FIELD = "username"
