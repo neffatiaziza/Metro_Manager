@@ -7,13 +7,17 @@ import gestion_personnels.models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_personnels', '0002_alter_personnel_birthday_alter_personnel_poste'),
+        ("gestion_personnels", "0002_alter_personnel_birthday_alter_personnel_poste"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='personnel',
-            name='poste',
-            field=models.CharField(choices=[('chauffeur', 'Chauffeur'), ('controlleur', 'Controlleur')], max_length=100, validators=[gestion_personnels.models.validate_poste]),
+            model_name="personnel",
+            name="poste",
+            field=models.CharField(
+                choices=[("chauffeur", "Chauffeur"), ("controlleur", "Controlleur")],
+                max_length=100,
+                validators=[gestion_personnels.models.validate_poste],
+            ),
         ),
     ]

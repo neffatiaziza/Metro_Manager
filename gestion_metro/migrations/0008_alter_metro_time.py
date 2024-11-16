@@ -7,13 +7,15 @@ import gestion_metro.models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_metro', '0007_rename_station_metro_departure_station_and_more'),
+        ("gestion_metro", "0007_rename_station_metro_departure_station_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='metro',
-            name='time',
-            field=models.TimeField(null=True, validators=[gestion_metro.models.validate_time]),
+            model_name="metro",
+            name="time",
+            field=models.TimeField(
+                null=True, validators=[gestion_metro.models.validate_time]
+            ),
         ),
     ]

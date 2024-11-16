@@ -7,13 +7,15 @@ import gestion_metro.models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_metro', '0003_remove_metro_horaire_metro_day_metro_time'),
+        ("gestion_metro", "0003_remove_metro_horaire_metro_day_metro_time"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='metro',
-            name='day',
-            field=models.DateField(null=True, validators=[gestion_metro.models.validate_future_date]),
+            model_name="metro",
+            name="day",
+            field=models.DateField(
+                null=True, validators=[gestion_metro.models.validate_future_date]
+            ),
         ),
     ]

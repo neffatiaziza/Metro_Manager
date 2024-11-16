@@ -7,39 +7,54 @@ import django.db.models.deletion
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_des_stations', '0001_initial'),
-        ('gestion_metro', '0001_initial'),
+        ("gestion_des_stations", "0001_initial"),
+        ("gestion_metro", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='metro',
-            name='message',
-            field=models.TextField(blank=True, null=True, verbose_name='message'),
+            model_name="metro",
+            name="message",
+            field=models.TextField(blank=True, null=True, verbose_name="message"),
         ),
         migrations.AddField(
-            model_name='metro',
-            name='station_arrivee',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='gestion_des_stations.station'),
+            model_name="metro",
+            name="station_arrivee",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.CASCADE,
+                to="gestion_des_stations.station",
+            ),
         ),
         migrations.AlterField(
-            model_name='metro',
-            name='etat',
-            field=models.CharField(choices=[('Fonctionnel', 'Fonctionnel'), ('Non-Fonctionnel', 'Non-Fonctionnel')], max_length=100),
+            model_name="metro",
+            name="etat",
+            field=models.CharField(
+                choices=[
+                    ("Fonctionnel", "Fonctionnel"),
+                    ("Non-Fonctionnel", "Non-Fonctionnel"),
+                ],
+                max_length=100,
+            ),
         ),
         migrations.AlterField(
-            model_name='metro',
-            name='horaire',
+            model_name="metro",
+            name="horaire",
             field=models.DateTimeField(),
         ),
         migrations.AlterField(
-            model_name='metro',
-            name='numero_metro',
-            field=models.IntegerField(unique=True, verbose_name='numero'),
+            model_name="metro",
+            name="numero_metro",
+            field=models.IntegerField(unique=True, verbose_name="numero"),
         ),
         migrations.AlterField(
-            model_name='metro',
-            name='station',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='station', to='gestion_des_stations.station'),
+            model_name="metro",
+            name="station",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="station",
+                to="gestion_des_stations.station",
+            ),
         ),
     ]

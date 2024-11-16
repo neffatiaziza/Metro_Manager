@@ -7,13 +7,17 @@ import gestion_metro.models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_metro', '0004_alter_metro_day'),
+        ("gestion_metro", "0004_alter_metro_day"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='metro',
-            name='numero_metro',
-            field=models.IntegerField(unique=True, validators=[gestion_metro.models.validate_numero_metro], verbose_name='numero'),
+            model_name="metro",
+            name="numero_metro",
+            field=models.IntegerField(
+                unique=True,
+                validators=[gestion_metro.models.validate_numero_metro],
+                verbose_name="numero",
+            ),
         ),
     ]

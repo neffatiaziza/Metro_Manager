@@ -7,19 +7,29 @@ import django.db.models.deletion
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_des_stations', '0001_initial'),
-        ('gestion_metro', '0005_alter_metro_numero_metro'),
+        ("gestion_des_stations", "0001_initial"),
+        ("gestion_metro", "0005_alter_metro_numero_metro"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='metro',
-            name='station',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='station_departure', to='gestion_des_stations.station'),
+            model_name="metro",
+            name="station",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="station_departure",
+                to="gestion_des_stations.station",
+            ),
         ),
         migrations.AlterField(
-            model_name='metro',
-            name='station_arrivee',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='station_arrival', to='gestion_des_stations.station'),
+            model_name="metro",
+            name="station_arrivee",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="station_arrival",
+                to="gestion_des_stations.station",
+            ),
         ),
     ]

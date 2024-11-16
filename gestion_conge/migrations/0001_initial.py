@@ -9,25 +9,52 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('gestion_personnels', '0001_initial'),
+        ("gestion_personnels", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Conge',
+            name="Conge",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('date_conge', models.DateField()),
-                ('type_conge', models.CharField(choices=[('ANNUEL', 'Annuel'), ('MALADIE', 'Maladie'), ('MATERNITE', 'Maternité'), ('PATERNITE', 'Paternité'), ('AUTRE', 'Autre')], max_length=20)),
-                ('duree', models.PositiveIntegerField(help_text='Durée en jours')),
-                ('cause', models.CharField(blank=True, max_length=255, null=True)),
-                ('description', models.TextField(blank=True, null=True)),
-                ('personnel', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='conges', to='gestion_personnels.personnel')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("date_conge", models.DateField()),
+                (
+                    "type_conge",
+                    models.CharField(
+                        choices=[
+                            ("ANNUEL", "Annuel"),
+                            ("MALADIE", "Maladie"),
+                            ("MATERNITE", "Maternité"),
+                            ("PATERNITE", "Paternité"),
+                            ("AUTRE", "Autre"),
+                        ],
+                        max_length=20,
+                    ),
+                ),
+                ("duree", models.PositiveIntegerField(help_text="Durée en jours")),
+                ("cause", models.CharField(blank=True, max_length=255, null=True)),
+                ("description", models.TextField(blank=True, null=True)),
+                (
+                    "personnel",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="conges",
+                        to="gestion_personnels.personnel",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Congé',
-                'verbose_name_plural': 'Congés',
-                'ordering': ['-date_conge'],
+                "verbose_name": "Congé",
+                "verbose_name_plural": "Congés",
+                "ordering": ["-date_conge"],
             },
         ),
     ]

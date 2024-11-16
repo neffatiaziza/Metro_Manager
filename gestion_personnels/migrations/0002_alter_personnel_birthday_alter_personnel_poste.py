@@ -7,18 +7,22 @@ import gestion_personnels.models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_personnels', '0001_initial'),
+        ("gestion_personnels", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='personnel',
-            name='birthday',
-            field=models.DateField(validators=[gestion_personnels.models.validate_birthday]),
+            model_name="personnel",
+            name="birthday",
+            field=models.DateField(
+                validators=[gestion_personnels.models.validate_birthday]
+            ),
         ),
         migrations.AlterField(
-            model_name='personnel',
-            name='poste',
-            field=models.CharField(max_length=100, validators=[gestion_personnels.models.validate_poste]),
+            model_name="personnel",
+            name="poste",
+            field=models.CharField(
+                max_length=100, validators=[gestion_personnels.models.validate_poste]
+            ),
         ),
     ]

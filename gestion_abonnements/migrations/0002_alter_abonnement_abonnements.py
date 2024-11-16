@@ -8,13 +8,17 @@ class Migration(migrations.Migration):
 
     dependencies = [
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
-        ('gestion_abonnements', '0001_initial'),
+        ("gestion_abonnements", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='abonnement',
-            name='Abonnements',
-            field=models.ManyToManyField(related_name='registrations', through='gestion_abonnements.Achat', to=settings.AUTH_USER_MODEL),
+            model_name="abonnement",
+            name="Abonnements",
+            field=models.ManyToManyField(
+                related_name="registrations",
+                through="gestion_abonnements.Achat",
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
     ]

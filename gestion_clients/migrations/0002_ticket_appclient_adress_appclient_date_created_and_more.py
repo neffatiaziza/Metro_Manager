@@ -7,32 +7,40 @@ import django.utils.timezone
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_clients', '0001_initial'),
+        ("gestion_clients", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Ticket',
+            name="Ticket",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('depart', models.CharField(max_length=100)),
-                ('destination', models.CharField(max_length=100)),
-                ('prix', models.DecimalField(decimal_places=2, max_digits=10)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("depart", models.CharField(max_length=100)),
+                ("destination", models.CharField(max_length=100)),
+                ("prix", models.DecimalField(decimal_places=2, max_digits=10)),
             ],
         ),
         migrations.AddField(
-            model_name='appclient',
-            name='adress',
-            field=models.CharField(default='', max_length=128),
+            model_name="appclient",
+            name="adress",
+            field=models.CharField(default="", max_length=128),
         ),
         migrations.AddField(
-            model_name='appclient',
-            name='date_created',
+            model_name="appclient",
+            name="date_created",
             field=models.DateTimeField(default=django.utils.timezone.now),
         ),
         migrations.AlterField(
-            model_name='appclient',
-            name='password',
-            field=models.CharField(default='', max_length=128),
+            model_name="appclient",
+            name="password",
+            field=models.CharField(default="", max_length=128),
         ),
     ]

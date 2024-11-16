@@ -7,22 +7,29 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Station',
+            name="Station",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nom_station', models.CharField(max_length=200)),
-                ('emplacement', models.CharField(max_length=200)),
-                ('status', models.CharField(max_length=100)),
-                ('type', models.CharField(max_length=100)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("nom_station", models.CharField(max_length=200)),
+                ("emplacement", models.CharField(max_length=200)),
+                ("status", models.CharField(max_length=100)),
+                ("type", models.CharField(max_length=100)),
             ],
             options={
-                'verbose_name': 'Station',
-                'verbose_name_plural': 'Stations',
+                "verbose_name": "Station",
+                "verbose_name_plural": "Stations",
             },
         ),
     ]

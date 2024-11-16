@@ -6,22 +6,25 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_metro', '0002_metro_message_metro_station_arrivee_alter_metro_etat_and_more'),
+        (
+            "gestion_metro",
+            "0002_metro_message_metro_station_arrivee_alter_metro_etat_and_more",
+        ),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='metro',
-            name='horaire',
+            model_name="metro",
+            name="horaire",
         ),
         migrations.AddField(
-            model_name='metro',
-            name='day',
+            model_name="metro",
+            name="day",
             field=models.DateField(null=True),
         ),
         migrations.AddField(
-            model_name='metro',
-            name='time',
+            model_name="metro",
+            name="time",
             field=models.TimeField(null=True),
         ),
     ]

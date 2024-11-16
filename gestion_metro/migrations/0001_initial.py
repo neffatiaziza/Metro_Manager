@@ -9,18 +9,32 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('gestion_des_stations', '0001_initial'),
+        ("gestion_des_stations", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Metro',
+            name="Metro",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('numero_metro', models.CharField(max_length=100)),
-                ('etat', models.CharField(max_length=100)),
-                ('horaire', models.TimeField()),
-                ('station', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='gestion_des_stations.station')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("numero_metro", models.CharField(max_length=100)),
+                ("etat", models.CharField(max_length=100)),
+                ("horaire", models.TimeField()),
+                (
+                    "station",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="gestion_des_stations.station",
+                    ),
+                ),
             ],
         ),
     ]
