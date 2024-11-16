@@ -9,18 +9,24 @@ class ReclamationForm(forms.ModelForm):
 
     class Meta:
         model = Reclamation
-        fields = ['type_reclamation', 'description', 'photo']  # Inclure tous les champs nécessaires
+        fields = [
+            "type_reclamation",
+            "description",
+            "photo",
+        ]  # Inclure tous les champs nécessaires
         widgets = {
-            'description': forms.Textarea(attrs={'rows': 4, 'placeholder': 'Décrivez votre problème ici...'}),  # Personnalisation de l'apparence
+            "description": forms.Textarea(
+                attrs={"rows": 4, "placeholder": "Décrivez votre problème ici..."}
+            ),  # Personnalisation de l'apparence
         }
         labels = {
-            'type_reclamation': 'Type de réclamation',
-            'description': 'Description',
+            "type_reclamation": "Type de réclamation",
+            "description": "Description",
         }
 
     # Personnaliser la validation du champ photo pour permettre les fichiers vides
     def clean_photo(self):
-        photo = self.cleaned_data.get('photo')
+        photo = self.cleaned_data.get("photo")
         if not photo:
             return None  # Retourner None si aucune photo n'est fournie (valeur optionnelle)
         return photo

@@ -86,18 +86,32 @@
 {% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="container-fluid service overflow-hidden py-5">
-        <div class="section-title text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
-            <div class="sub-style">
-                <h5 class="sub-title text-primary px-3">SmartMetro</h5>
-            </div>
-            <h1 class="display-5 mb-4">Modifier votre réclamation</h1>        
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-breadcrumb">
+        <div class="container text-center py-5" style="max-width: 900px;">
+            <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Your Claims</h3>
+            <ol class="breadcrumb justify-content-center text-white mb-0 wow fadeInDown" data-wow-delay="0.3s">
+                <li class="breadcrumb-item"><a href="#" class="text-white">Home</a></li>
+                <li class="breadcrumb-item"><a href="#" class="text-white">Pages</a></li>
+                <li class="breadcrumb-item active text-secondary">Claim</li>
+            </ol>
         </div>
     </div>
+    <!-- Header End -->
+
+    <div class="container-fluid service overflow-hidden py-5">
+        <div class="container py-5">
+            <div class="section-title text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="sub-style">
+                    <h5 class="sub-title text-primary px-3">Update Your Claim</h5>
+                </div>
+                <h1 class="display-5 mb-4">Streamlining the Resolution Process</h1>
+                <p class="mb-0">Our claim update service provides a seamless and efficient way to manage your claims. With intuitive features, you can effortlessly submit updated information, monitor the progress of your claim, and ensure prompt resolution. Our dedicated team is committed to addressing your concerns with the highest level of professionalism, ensuring a smooth and effective experience. Update your claim with confidence, knowing that we are here to support you at every step !</p>
+            </div>
 
     {% if form_saved %}
-        <div class="alert-success">Réclamation enregistrée avec succès !</div>
+    <div class="alert-success">Claim successfully recorded!</div>
     {% endif %}
 
 <form method="post" class="formbox" action="{% url 'reclamation-edit' pk=reclamation.pk %}" enctype="multipart/form-data">
@@ -105,14 +119,14 @@
 
         <!-- Type de réclamation -->
         <div class="mb-3">
-            <label for="type_reclamation" class="form-label">Type de réclamation :</label>
+            <label for="type_reclamation" class="form-label">Claim Type:</label>
             <select id="type_reclamation" name="type_reclamation" class="form-control" required>
-                <option value="retard" {% if form.type_reclamation.value == "retard" %}selected{% endif %}>Retard</option>
+                <option value="retard" {% if form.type_reclamation.value == "retard" %}selected{% endif %}>Delay</option>
                 <option value="accident" {% if form.type_reclamation.value == "accident" %}selected{% endif %}>Accident</option>
-                <option value="bouchon" {% if form.type_reclamation.value == "bouchon" %}selected{% endif %}>Bouchon</option>
-                <option value="zone_travaux" {% if form.type_reclamation.value == "zone_travaux" %}selected{% endif %}>Zone de travaux</option>
-                <option value="voie_fermee" {% if form.type_reclamation.value == "voie_fermee" %}selected{% endif %}>Voie fermée</option>
-                <option value="objet_sur_trajectoire" {% if form.type_reclamation.value == "objet_sur_trajectoire" %}selected{% endif %}>Objet sur trajectoire</option>
+                <option value="bouchon" {% if form.type_reclamation.value == "bouchon" %}selected{% endif %}>Traffic Jam</option>
+                <option value="zone_travaux" {% if form.type_reclamation.value == "zone_travaux" %}selected{% endif %}>Construction Zone</option>
+                <option value="voie_fermee" {% if form.type_reclamation.value == "voie_fermee" %}selected{% endif %}>Closed Track</option>
+                <option value="objet_sur_trajectoire" {% if form.type_reclamation.value == "objet_sur_trajectoire" %}selected{% endif %}>Object on Track</option>
             </select>
         </div>
 
@@ -130,16 +144,18 @@
 
         <!-- Message d'erreur en cas de formulaire invalide -->
         {% if invalid_form %}
-            <p class="text-danger">Le formulaire contient des erreurs. Veuillez essayer à nouveau.</p>
+        <p class="text-danger">The form contains errors. Please try again.</p>
         {% endif %}
 
         <!-- Bouton d'enregistrement -->
         <button type="submit" class="btn btn-primary w-100">
-            Enregistrer les modifications
+            Save Changes
         </button>
     </form>
 
     <!-- Retour à mes réclamations -->
-    <a href="{% url 'reclamations_mes_reclamations' %}" class="back-button">Retour à mes réclamations</a>
+    <a href="{% url 'reclamations_mes_reclamations' %}" class="back-button">Back to My Claims</a>
+</div>
+</div>
 </div>
 {% endblock %}

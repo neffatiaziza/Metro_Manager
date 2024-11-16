@@ -1,10 +1,19 @@
 from django import forms
 from .models import AppClient
 
+
 class ClientForm(forms.ModelForm):
     class Meta:
         model = AppClient
-        fields = ['username', 'first_name', 'last_name', 'email', 'phone', 'adress', 'password']
+        fields = [
+            "username",
+            "first_name",
+            "last_name",
+            "email",
+            "phone",
+            "adress",
+            "password",
+        ]
 
     def save(self, commit=True):
         user = super().save(commit=False)
@@ -12,4 +21,3 @@ class ClientForm(forms.ModelForm):
         if commit:
             user.save()
         return user
-
