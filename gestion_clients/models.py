@@ -44,7 +44,7 @@ class AppClient(AbstractUser):
         max_length=8,
         validators=[
             RegexValidator(
-                regex="^\d{8}$",
+                regex=r"^\d{8}$",
                 message="The phone number must contain exactly 8 digits",
             )
         ],

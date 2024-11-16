@@ -21,11 +21,10 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
-    path("", include("shared.urls")),
+    path("", include("gestion_clients.urls")),
     path("admin/", admin.site.urls),
     path("abonnements/", include("gestion_abonnements.urls")),
     path("metro/", include("gestion_metro.urls")),
-    path("clients/", include("gestion_clients.urls")),
     path("trajets/", include("gestion_trajets.urls")),
     path("personnels/", include("gestion_personnels.urls")),
     path("stations/", include("gestion_des_stations.urls")),

@@ -4,6 +4,8 @@ from django.views.generic import ListView, DeleteView, UpdateView
 from django.shortcuts import get_object_or_404, redirect
 from django.core.paginator import Paginator
 from .models import *
+from django.core.mail import send_mail
+from django.conf import settings
 
 # Create your views here.
 
@@ -64,13 +66,54 @@ class AbonnementDetailsView(DeleteView):
         return context
 
 
-def AchatProcess(req, regis_id):
-    user = req.user
+# Mailing
+
+
+def SendMailVerif(reg, user):
+
+    end_date = reg.date_achat.date() + timedelta(days=reg.abonnement.duree_abonnement)
+
+    subject = "Thank You for Subscribing to Metro Service"
+    message = f"""
+    Dear {user.first_name},
+
+    We are thrilled to welcome you to Metro Service! Thank you for choosing our service for your daily commuting needs. Your subscription is now active, and we are committed to ensuring your journey is smooth, reliable, and convenient.
+
+    Subscription Details:
+    - Plan Type: {reg.abonnement.type_abonnement}
+    - Start Date: {reg.date_achat.date()}
+    - End Date: {end_date}
+
+    What to Expect:
+    1. Seamless Travel: Enjoy unlimited access to our metro services during your subscription period.
+    2. Exclusive Benefits: Stay tuned for exclusive offers and priority updates.
+    3. Support at Your Fingertips: Our customer service team is available 24/7 to assist with any inquiries or issues. You can reach us at support@metroapp.com or +123 456 7890.
+
+    We value your trust in us and are continuously working to improve your travel experience. If you have any feedback or suggestions, we would love to hear from you.
+
+    Thank you for being part of the Metro Service community. We look forward to serving you!
+
+    Best regards,  
+    Metro Service Team  
+    support@metroapp.com | +123 456 7890  
+    [Your Metro App Link]
+    """
+    try:
+        send_mail(subject, message, settings.EMAIL_HOST_USER, [user.email])
+    except Exception as e:
+        print(f"Error sending email: {e}")
+
+
+def AchatProcess(request, regis_id):
+
+    user = request.user
+
     registration = get_object_or_404(Abonnement, id=regis_id)
 
     if not user.registrations.filter(id=registration.id).exists():
 
         reg = Achat.objects.create(client=user, abonnement=registration)
+        SendMailVerif(reg, user)
         reg.save()
 
     return redirect("list_registrations")

@@ -24,7 +24,7 @@ def deposer_conge(request):
                 return redirect("conges_mes_conges")
             except Personnel.DoesNotExist:
                 # Gérer le cas où l'utilisateur n'a pas de profil Personnel
-                return redirect("deposer_conge")
+                return redirect("ajouter_deposer")
     else:
         form = CongeForm()
     return render(request, "gestion_conges/deposer_conge.html", {"form": form})
