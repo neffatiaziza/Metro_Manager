@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeu de Paires - Métros et Stations</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Jeu de Paires - Métros et Stations</h1>
+  <div id="game-board"></div>
+  <div id="controls">
+    <button id="restart-btn">Recommencer</button>
+    <button id="quit-btn">Quitter</button>
+  </div>
+  <div id="win-message" style="display: none;">
+    <h2>Bravo, tu as gagné ! 🎉</h2>
+  </div>
+  <script>
+    // Tableau des images (chemin vers les images dans le dossier "static/img")
+    const cardsArray = [
+      '../../static/img/metro1.jpg', '../../static/img/metro1.jpg',
+      '../../static/img/metro2.jpg', '../../static/img/metro2.jpg',
+      '../../static/img/metro3.jpg', '../../static/img/metro3.jpg',
+      '../../static/img/satation1.jpg', '../../static/img/satation1.jpg',
+      '../../static/img/station2.jpg', '../../static/img/station2.jpg',
+      '../../static/img/contoleur1.jpg', '../../static/img/contoleur1.jpg',
+      '../../static/img/metro4.jpg', '../../static/img/metro4.jpg',
+      '../../static/img/metro5.jpg', '../../static/img/metro5.jpg',
+    ];
+    
+    let matchedCards = 0;
+    const totalPairs = cardsArray.length / 2;
+
+    // Mélange des cartes
+    cardsArray.sort(() => 0.5 - Math.random());
+
+    const gameBoard = document.getElementById('game-board');
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+
+    // Création des cartes
+    function createBoard() {
+      gameBoard.innerHTML = ''; // Réinitialise le plateau
+      cardsArray.forEach(imageSrc => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.dataset.image = imageSrc;
+
+        const img = document.createElement('img');
+        img.src = imageSrc;
+        card.appendChild(img);
+
+        card.addEventListener('click', flipCard);
+        gameBoard.appendChild(card);
+      });
+    }
+
+    function flipCard() {
+      if (lockBoard) return;
+      if (this === firstCard) return;
+
+      this.classList.add('flipped');
+
+      if (!firstCard) {
+        firstCard = this;
+        return;
+      }
+
+      secondCard = this;
+      checkForMatch();
+    }
+
+    function checkForMatch() {
+      if (firstCard.dataset.image === secondCard.dataset.image) {
+        disableCards();
+        matchedCards++;
+        checkWin();
+      } else {
+        unflipCards();
+      }
+    }
+
+    function disableCards() {
+      firstCard.removeEventListener('click', flipCard);
+      secondCard.removeEventListener('click', flipCard);
+      resetBoard();
+    }
+
+    function unflipCards() {
+      lockBoard = true;
+      setTimeout(() => {
+        firstCard.classList.remove('flipped');
+        secondCard.classList.remove('flipped');
+        resetBoard();
+      }, 1000);
+    }
+
+    function resetBoard() {
+      [firstCard, secondCard, lockBoard] = [null, null, false];
+    }
+
+    function checkWin() {
+      if (matchedCards === totalPairs) {
+        document.getElementById('win-message').style.display = 'block';
+      }
+    }
+
+    // Gestion des boutons
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      matchedCards = 0;
+      document.getElementById('win-message').style.display = 'none';
+      cardsArray.sort(() => 0.5 - Math.random());
+      createBoard();
+    });
+
+    document.getElementById('quit-btn').addEventListener('click', () => {
+   
+        window.location.href = "{% url 'games' %}";
+      
+    });
+
+    // Initialisation
+    createBoard();
+  </script>
+</body>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    margin: 20px 0;
+    color: #333;
+  }
+
+  #game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 100px);
+    gap: 10px;
+    justify-content: center;
+    margin: 20px auto;
+  }
+
+  .card {
+    width: 100px;
+    height: 100px;
+    background-color: #2a9df4;
+    border: 2px solid #1e81b0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none; /* Cache l'image par défaut */
+  }
+
+  .card.flipped img {
+    display: block; /* Affiche l'image quand la carte est retournée */
+  }
+
+  #controls {
+    margin: 20px 0;
+  }
+
+  #controls button {
+    margin: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #2a9df4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  #controls button:hover {
+    background-color: #1e81b0;
+  }
+
+  #win-message {
+    margin-top: 20px;
+    font-size: 24px;
+    color: #4caf50;
+    font-weight: bold;
+  }
+</style>
+</html>
