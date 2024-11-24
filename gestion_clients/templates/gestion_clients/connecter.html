@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Service Client</title>
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="text-center mb-5">Connexion</h2>
+            <form method="POST" action="{% url 'client:connecter' %}">
+                {% csrf_token %}
+                <div class="form-group mb-3">
+                    <label for="username" class="form-label">Nom d'utilisateur</label>
+                    <input type="text" class="form-control" id="username" name="username" placeholder="Entrez votre nom d'utilisateur" required>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="password" class="form-label">Mot de passe</label>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Entrez votre mot de passe" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+            </form>
+            <div class="text-center mt-4">
+                <p>Pas encore inscrit ? <a href="{% url 'client:ajouter_client' %}">Créez un compte</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+<script>
+    // Si un message d'erreur existe, un prompt va s'afficher
+    {% if messages %}
+        {% for message in messages %}
+            alert("{{ message }}");  // Affiche un prompt avec le message d'erreur
+        {% endfor %}
+    {% endif %}
+</script>
+</body>
+</html>
