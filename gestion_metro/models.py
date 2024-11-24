@@ -26,7 +26,11 @@ class Metro(models.Model):
     etat = models.CharField(choices=choice, max_length=100)
     message = models.TextField('message', blank=True, null=True)
     arrival_station = models.ForeignKey(Station, on_delete=models.CASCADE, null=True, related_name='station_arrival')
+<<<<<<< HEAD
     image=image = models.ImageField(upload_to='metro_images/',null=True,)
+=======
+
+>>>>>>> 53e2718ec56860aafc8d8c8fc22dc12b160651a3
     def __str__(self):
         return f"Metro {self.numero_metro}"
 
@@ -38,6 +42,7 @@ class Metro(models.Model):
         # Ensure that departure_station is different from arrival_station
         if self.departure_station == self.arrival_station:
             raise ValidationError("Departure station and arrival station must be different.")
+<<<<<<< HEAD
 
 
 
@@ -54,3 +59,5 @@ class Rating(models.Model):
 
     def __str__(self):
         return f"{self.user} - {self.metro} - {self.rating} étoiles"
+=======
+>>>>>>> 53e2718ec56860aafc8d8c8fc22dc12b160651a3

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.contrib import admin
 from gestion_reclamations.models import Reclamation
 from django.utils.html import mark_safe
@@ -34,3 +35,13 @@ class ReclamationAdmin(admin.ModelAdmin):
     supprimer_reclamation.short_description = "Supprimer les réclamations sélectionnées"
 
 admin.site.register(Reclamation, ReclamationAdmin)
+=======
+from django.contrib import admin
+from gestion_reclamations.models import Reclamation 
+
+
+# Register your models here.
+
+
+admin.site.register(Reclamation)
+>>>>>>> 53e2718ec56860aafc8d8c8fc22dc12b160651a3

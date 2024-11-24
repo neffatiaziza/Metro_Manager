@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.db import models
 from django.core.exceptions import ValidationError
 import re
@@ -25,4 +26,16 @@ class Station(models.Model):
 
     class Meta:
         verbose_name = "Station"
+=======
+from django.db import models
+
+class Station(models.Model):
+    nom_station = models.CharField(max_length=200)
+    emplacement = models.CharField(max_length=200)
+    status = models.CharField(max_length=100)
+    type = models.CharField(max_length=100)
+
+    class Meta:
+        verbose_name = "Station"
+>>>>>>> 53e2718ec56860aafc8d8c8fc22dc12b160651a3
         verbose_name_plural = "Stations"

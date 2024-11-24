@@ -1,7 +1,16 @@
+<<<<<<< HEAD
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="Black">
     <option name="sdkName" value="Python 3.9 (metro_manager)" />
   </component>
   <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.9 (metro_manager)" project-jdk-type="Python SDK" />
+=======
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Black">
+    <option name="sdkName" value="Python 3.9 (metro_manager)" />
+  </component>
+  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.9 (metro_manager)" project-jdk-type="Python SDK" />
+>>>>>>> 53e2718ec56860aafc8d8c8fc22dc12b160651a3
 </project>
