@@ -9,7 +9,7 @@ from django.core.exceptions import ValidationError
 class CongeForm(forms.ModelForm):
     class Meta:
         model = Conge
-        fields = ["date_conge", "type_conge", "duree", "cause", "description"]
+        fields = ["date_conge", "type_conge", "duree", "cause", "description", "status"]
         widgets = {
             "date_conge": forms.DateInput(attrs={"type": "date"}),
             "duree": forms.NumberInput(attrs={"min": 1}),
@@ -20,6 +20,7 @@ class CongeForm(forms.ModelForm):
             "duree": "Durée (en jours)",
             "cause": "Cause",
             "description": "Description",
+            "status": "Statut du congé",
         }
 
     def clean_date_conge(self):
@@ -30,7 +31,7 @@ class CongeForm(forms.ModelForm):
 
     def clean_duree(self):
         duree = self.cleaned_data.get("duree")
-        if duree <= 0:
+        if duree is None or duree <= 0:
             raise ValidationError("La durée doit être supérieure à 0.")
         elif duree > 14:
             raise ValidationError("La durée du congé ne peut pas dépasser 14 jours.")
