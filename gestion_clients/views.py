@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 from django.shortcuts import render, redirect
 from django.contrib import messages  # Importer le module de messages
 from .forms import ClientForm  # Assure-toi que le bon formulaire est importé
@@ -45,8 +44,3 @@ def ajouter_client(request):
 from django.shortcuts import render
 def accueil(request):
     return render(request, 'gestion_clients/acceuilC.html')
-=======
-from django.shortcuts import render
-
-# Create your views here.
->>>>>>> 53e2718ec56860aafc8d8c8fc22dc12b160651a3

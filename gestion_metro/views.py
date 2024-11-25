@@ -12,13 +12,10 @@ from django.urls import reverse_lazy
 
 
 from .models import Metro
-<<<<<<< HEAD
 from django.shortcuts import render
 import matplotlib.pyplot as plt
 from io import BytesIO
-import base64
-=======
->>>>>>> 53e2718ec56860aafc8d8c8fc22dc12b160651a3
+
 
 
 
@@ -26,7 +23,6 @@ from django.views.generic import ListView
 from django.utils import timezone
 from .models import Metro
 
-<<<<<<< HEAD
 from django.utils import timezone
 from django.shortcuts import render
 from django.views.generic import ListView
@@ -130,17 +126,3 @@ def metro_statistics(request):
     data = {item['etat']: item['count'] for item in stats}
 
     return render(request, 'admin/metro_statistics.html', {'data': data})
-=======
-class metroListView(ListView):
-    model = Metro
-    template_name = 'gestion_metro/index.html'
-    context_object_name = 'list'
-    
-    def get_queryset(self):
-        # Obtenir la date d'aujourd'hui
-        today = timezone.now().date()
-        
-        # Filtrer pour obtenir uniquement les métros dont la date est aujourd'hui
-        return Metro.objects.filter(day=today)
-
->>>>>>> 53e2718ec56860aafc8d8c8fc22dc12b160651a3

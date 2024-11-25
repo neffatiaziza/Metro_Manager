@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 from django.contrib import admin
 from .models import Station
 
@@ -20,13 +19,4 @@ class StationAdmin(admin.ModelAdmin):
         }),
     )
 
-=======
-from django.contrib import admin
-from .models import Station
-
-# Register your models here.
-class StationAdmin(admin.ModelAdmin):
-    pass
-
->>>>>>> 53e2718ec56860aafc8d8c8fc22dc12b160651a3
 admin.site.register(Station, StationAdmin)

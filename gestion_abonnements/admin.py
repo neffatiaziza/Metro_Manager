@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 from django.contrib import admin
 from .models import *
 from django.utils.html import format_html
@@ -105,13 +104,3 @@ class AchatAdminView(admin.ModelAdmin) :
 
 
 admin.site.register(Achat ,AchatAdminView)
-=======
-from django.contrib import admin
-from .models import Abonnement 
-
-
-# Register your models here.
-
-
-admin.site.register(Abonnement)
->>>>>>> 53e2718ec56860aafc8d8c8fc22dc12b160651a3

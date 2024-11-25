@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 from django.urls import path
 from .views import *  
 
@@ -9,10 +8,4 @@ urlpatterns = [
     path('purchases/',PurchaseListView.as_view(),name='purchases') ,
     path('delete/<int:pk>',PurchaseDeleteView.as_view(),name='delete_purchases') ,
     path('<int:achat_id>/update',UpdatePurchase,name='update_purchases') ,
-=======
-from django.urls import path
-from . import views
-
-urlpatterns = [
->>>>>>> 53e2718ec56860aafc8d8c8fc22dc12b160651a3
 ]
