@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake Game</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #222;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    #gameBoard {
+        display: grid;
+        grid-template-columns: repeat(20, 20px);
+        grid-template-rows: repeat(20, 20px);
+        gap: 1px;
+        border: 2px solid #fff;
+        background-color: #444;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        position: relative;
+    }
+
+    .snake {
+        background-color: #4CAF50;
+        border-radius: 50%;
+    }
+
+    .apple {
+        background-color: #FF5733;
+        border-radius: 50%;
+    }
+
+    .score {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        color: #fff;
+        font-size: 20px;
+    }
+
+    .signLanguageAnimation {
+        position: absolute;
+        top: 10px;
+        right: 60px; /* Adjust as needed */
+        color: #fff;
+        font-size: 20px;
+        animation: signLanguageAnimation 1s infinite alternate;
+    }
+
+    @keyframes signLanguageAnimation {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-20px); }
+    }
+
+    .arrow {
+        position: absolute;
+        color: #fff;
+        font-size: 20px;
+    }
+
+    .collisionEffect {
+        position: absolute;
+        background-color: rgba(255, 0, 0, 0.5);
+        border-radius: 50%;
+        animation: collisionAnimation 0.5s ease-in-out;
+    }
+
+    @keyframes collisionAnimation {
+        0% { transform: scale(0); opacity: 1; }
+        100% { transform: scale(2); opacity: 0; }
+    }
+
+    .eatEffect {
+        position: absolute;
+        background-color: rgba(0, 255, 0, 0.5);
+        border-radius: 50%;
+        animation: eatAnimation 0.5s ease-in-out;
+    }
+
+    @keyframes eatAnimation {
+        0% { transform: scale(0); opacity: 1; }
+        100% { transform: scale(2); opacity: 0; }
+    }
+
+    #message {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        display: none;
+    }
+
+    #message button {
+        margin: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+<div id="gameBoard"></div>
+<div class="score" id="score">Score: 0</div>
+<div class="signLanguageAnimation">&#x1F39B;</div>
+<div id="message">
+    <p>Game Over! Your Score: <span id="finalScore"></span></p>
+    <button onclick="quitGame()">Quitter</button>
+    <button onclick="restartGame()">Recommencer</button>
+</div>
+<script>
+const gameBoard = document.getElementById('gameBoard');
+const scoreDisplay = document.getElementById('score');
+const message = document.getElementById('message');
+const finalScore = document.getElementById('finalScore');
+const gridSize = 20;
+const snakeSpeed = 200;
+
+let snake = [{x: 10, y: 10}];
+let apple = {x: 15, y: 15};
+let direction = 'right';
+let score = 0;
+let gamePaused = false;
+
+function drawSnake() {
+    gameBoard.innerHTML = '';
+    snake.forEach(segment => {
+        const snakeSegment = document.createElement('div');
+        snakeSegment.style.gridRowStart = segment.y;
+        snakeSegment.style.gridColumnStart = segment.x;
+        snakeSegment.classList.add('snake');
+        gameBoard.appendChild(snakeSegment);
+    });
+}
+
+function drawApple() {
+    const appleElement = document.createElement('div');
+    appleElement.style.gridRowStart = apple.y;
+    appleElement.style.gridColumnStart = apple.x;
+    appleElement.classList.add('apple');
+    gameBoard.appendChild(appleElement);
+}
+
+function moveSnake() {
+    if (gamePaused) return;
+
+    const head = {x: snake[0].x, y: snake[0].y};
+    switch (direction) {
+        case 'up':
+            head.y -= 1;
+            break;
+        case 'down':
+            head.y += 1;
+            break;
+        case 'left':
+            head.x -= 1;
+            break;
+        case 'right':
+            head.x += 1;
+            break;
+    }
+
+    snake.unshift(head);
+    if (head.x === apple.x && head.y === apple.y) {
+        score++;
+        generateApple();
+        updateScore();
+        drawEatEffect();
+    } else {
+        snake.pop();
+    }
+}
+
+function generateApple() {
+    apple.x = Math.floor(Math.random() * gridSize) + 1;
+    apple.y = Math.floor(Math.random() * gridSize) + 1;
+}
+
+function checkCollision() {
+    if (
+        snake[0].x < 1 || snake[0].x > gridSize ||
+        snake[0].y < 1 || snake[0].y > gridSize ||
+        snake.slice(1).some(segment => segment.x === snake[0].x && segment.y === snake[0].y)
+    ) {
+        return true;
+    }
+    return false;
+}
+
+function updateGame() {
+    moveSnake();
+    if (checkCollision()) {
+        drawCollisionEffect();
+        showGameOver();
+        return;
+    }
+    drawSnake();
+    drawApple();
+    updateScore();
+}
+
+function resetGame() {
+    snake = [{x: 10, y: 10}];
+    direction = 'right';
+    score = 0;
+    generateApple();
+    updateScore(); // Réinitialise l'affichage du score
+    updateGame();
+}
+
+function updateScore() {
+    scoreDisplay.textContent = 'Score: ' + score;
+}
+
+function drawArrow() {
+    const arrow = document.createElement('div');
+    arrow.classList.add('arrow');
+    arrow.textContent = '↑';
+    switch (direction) {
+        case 'up':
+            arrow.style.top = '0';
+            arrow.style.left = '50%';
+            break;
+        case 'down':
+            arrow.textContent = '↓';
+            arrow.style.bottom = '0';
+            arrow.style.left = '50%';
+            break;
+        case 'left':
+            arrow.textContent = '←';
+            arrow.style.top = '50%';
+            arrow.style.left = '0';
+            break;
+        case 'right':
+            arrow.textContent = '→';
+            arrow.style.top = '50%';
+            arrow.style.right = '0';
+            break;
+    }
+    gameBoard.appendChild(arrow);
+}
+
+function drawCollisionEffect() {
+    const collisionEffect = document.createElement('div');
+    collisionEffect.classList.add('collisionEffect');
+    collisionEffect.style.gridRowStart = snake[0].y;
+    collisionEffect.style.gridColumnStart = snake[0].x;
+    gameBoard.appendChild(collisionEffect);
+}
+
+function drawEatEffect() {
+    const eatEffect = document.createElement('div');
+    eatEffect.classList.add('eatEffect');
+    eatEffect.style.gridRowStart = apple.y;
+    eatEffect.style.gridColumnStart = apple.x;
+    gameBoard.appendChild(eatEffect);
+}
+
+function showGameOver() {
+    finalScore.textContent = score;
+    message.style.display = 'block';
+}
+
+function quitGame() {
+    window.location.href = "{% url 'games' %}";
+}
+
+function restartGame() {
+    gamePaused = false;
+    message.style.display = 'none';
+    resetGame();
+}
+
+document.addEventListener('keydown', e => {
+    switch (e.key) {
+        case 'ArrowUp':
+            if (direction !== 'down') direction = 'up';
+            break;
+        case 'ArrowDown':
+            if (direction !== 'up') direction = 'down';
+            break;
+        case 'ArrowLeft':
+            if (direction !== 'right') direction = 'left';
+            break;
+        case 'ArrowRight':
+            if (direction !== 'left') direction = 'right';
+            break;
+    }
+});
+
+generateApple();
+setInterval(updateGame, snakeSpeed);
+setInterval(drawArrow, snakeSpeed);
+</script>
+</body>
+</html>

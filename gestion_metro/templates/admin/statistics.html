@@ -1,0 +1,46 @@
+{% extends "admin/change_list.html" %}
+
+{% block content %}
+    {{ block.super }}  <!-- Affiche le contenu par défaut de Django Admin -->
+
+    <!-- Ajout d'un bouton personnalisé -->
+    {% comment %} <div style="margin-top: 20px;">
+        <a href="{% url 'station_history' %}" class="button" style="background-color: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+            Voir l'historique des stations
+        </a>
+    </div> {% endcomment %}
+    <form method="get" action="{% url 'metro_statistics' %}">
+        <button type="submit" class="btn btn-gray btn-export">
+       </i> 📊 Show metros statics
+        </button>
+    </form>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .btn-export {
+            background-color: #6c757d;  /* Couleur gris similaire à Jazzmin */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-export i {
+            margin-right: 8px; /* Espace entre l'icône et le texte */
+        }
+
+        .btn-export:hover {
+            background-color: #5a6268; /* Couleur gris plus foncé au survol */
+            text-decoration: none;
+        }
+
+        .btn-export:focus {
+            outline: none;
+        }
+    </style>
+{% endblock %}
+
