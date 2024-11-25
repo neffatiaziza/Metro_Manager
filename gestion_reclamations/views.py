@@ -9,6 +9,8 @@ from django.db import IntegrityError
 from django.core.mail import send_mail
 from django.utils import timezone
 from django.contrib import messages
+from django.db.models import Q  # Pour les filtres avancés
+from django.core.paginator import Paginator
 
 
 @login_required(login_url="login")  # Nécessite que l'utilisateur soit connecté
@@ -63,15 +65,44 @@ def deposer_reclamation(request):
     )
 
 
+
 @login_required
 def consulter_mes_reclamations(request):
-    reclamations = Reclamation.objects.filter(
-        client=request.user
-    )  # Récupérer les réclamations de l'utilisateur connecté
+    query = request.GET.get('q', '')  # Récupère le terme de recherche
+    type_reclamation_filter = request.GET.get('type_reclamation', '')  # Filtre par type
+    etat_filter = request.GET.get('etat', '')  # Filtre par état
+    sortingType = request.GET.get('sortingType', '')  # Critère de tri
+    reclamations = Reclamation.objects.filter(client=request.user)  # Filtrer par utilisateur connecté
+    
+    # Si un terme de recherche est saisi, appliquer des filtres
+    if query:
+        reclamations = reclamations.filter(
+            Q(type_reclamation__icontains=query) |  # Recherche dans le type
+            Q(description__icontains=query) |      # Recherche dans la description
+            Q(etat__icontains=query) |      
+            Q(reponse__icontains=query)            # Recherche dans la réponse
+        )
+
+    if type_reclamation_filter:
+        reclamations = reclamations.filter(type_reclamation=type_reclamation_filter)
+    
+    # Appliquer le filtre de statut
+    if etat_filter:
+        reclamations = reclamations.filter(etat=etat_filter)
+
+    if sortingType:
+        reclamations = reclamations.order_by(sortingType)  # Trie les réclamations par le critère choisi
+
+        # Ajoute la pagination
+    paginator = Paginator(reclamations, 5)  # 5 réclamations par page
+    page_number = request.GET.get('page')  # Numéro de la page actuelle
+    reclamations = paginator.get_page(page_number)
+    
+
     return render(
         request,
         "gestion_reclamations/mes_reclamations.html",
-        {"reclamations": reclamations},
+        {"reclamations": reclamations, "query": query, "type_reclamation_filter": type_reclamation_filter, "etat_filter": etat_filter, "sortingType": sortingType},
     )
 
 
@@ -136,3 +167,8 @@ def modifier_reclamation(request, pk):
         "gestion_reclamations/reclamation_form.html",
         {"form": form, "reclamation": reclamation},
     )
+
+
+
+
+
