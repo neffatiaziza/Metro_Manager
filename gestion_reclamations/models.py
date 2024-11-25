@@ -43,9 +43,9 @@ class Reclamation(models.Model):
         (RESOLUE, "Résolue"),
     ]
 
-    type_reclamation = models.CharField(max_length=50, choices=TYPE_RECLAMATION_CHOICES)
+    type_reclamation = models.CharField(max_length=50, choices=TYPE_RECLAMATION_CHOICES, verbose_name="Type")
     description = models.TextField()
-    etat = models.CharField(max_length=50, choices=ETAT_CHOICES)
+    etat = models.CharField(max_length=50, choices=ETAT_CHOICES,verbose_name="Etat")
     client = models.ForeignKey(AppClient, on_delete=models.CASCADE)
     photo = models.ImageField(
         upload_to="uploads/reclamations/",
@@ -53,8 +53,32 @@ class Reclamation(models.Model):
         null=True,
         validators=[validate_image_size, validate_image_type],
     )
-    date_reclamation = models.DateTimeField(default=timezone.now)
-    reponse = models.TextField(null=True, blank=True)
+    date_reclamation = models.DateTimeField(default=timezone.now, verbose_name="Date")
+    reponse = models.TextField(null=True, blank=True,verbose_name="Réponse")
+
+    rating = models.IntegerField(
+        null=True,
+        blank=True,
+        choices=[(i, str(i)) for i in range(1, 6)],  # Notes de 1 à 5
+        verbose_name="Evaluation"
+    )
+
+    def save(self, *args, **kwargs):
+        # Si la réclamation est nouvelle, l'état est défini sur "en attente"
+        if not self.pk:
+            self.etat = self.EN_ATTENTE
+        # Si une réponse est ajoutée, l'état passe à "résolue"
+        elif self.reponse and self.etat == self.EN_ATTENTE:
+            self.etat = self.RESOLUE
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.get_type_reclamation_display()} - {self.description[:20]}..."
+
+
+
+
+
+    
+
+
