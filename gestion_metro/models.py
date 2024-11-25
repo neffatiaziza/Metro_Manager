@@ -24,6 +24,10 @@ def validate_time(value):
 
 
 class Metro(models.Model):
+    image = models.ImageField(
+        upload_to="metro_images/",
+        null=True,
+    )
     numero_metro = models.IntegerField(
         "numero", unique=True, validators=[validate_numero_metro]
     )
@@ -52,3 +56,19 @@ class Metro(models.Model):
             raise ValidationError(
                 "Departure station and arrival station must be different."
             )
+
+
+from django.conf import settings
+
+
+class Rating(models.Model):
+    metro = models.ForeignKey("Metro", on_delete=models.CASCADE, related_name="ratings")
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="ratings"
+    )
+    rating = models.PositiveSmallIntegerField()
+    comment = models.TextField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user} - {self.metro} - {self.rating} étoiles"

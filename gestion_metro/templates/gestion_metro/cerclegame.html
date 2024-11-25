@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeu de Clic Rapide</title>
+</head>
+<body>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .game-container {
+      margin: 50px auto;
+      max-width: 600px;
+    }
+
+    #game-area {
+      width: 300px;
+      height: 300px;
+      margin: 20px auto;
+      border: 2px solid #333;
+      position: relative;
+      background-color: #e6e6e6;
+      overflow: hidden;
+    }
+
+    .circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #ff5722;
+      position: absolute;
+      cursor: pointer;
+    }
+
+    #score, #game-over {
+      font-size: 20px;
+      margin: 10px;
+    }
+
+    #start-btn, #home-btn {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    #start-btn:hover, #home-btn:hover {
+      background-color: #0056b3;
+    }
+
+    #game-over {
+      font-size: 24px;
+      color: #ff5722;
+      font-weight: bold;
+    }
+  </style>
+
+  <div class="game-container">
+    <h1>Jeu de Clic Rapide</h1>
+    <p id="instructions">Cliquez sur les cercles qui apparaissent le plus rapidement possible !</p>
+    <div id="game-area"></div>
+    <p id="score">Score : 0</p>
+    <p id="game-over" style="display: none;"></p>
+    <button id="start-btn">Démarrer le jeu</button>
+    <button id="home-btn">Retour à l'accueil</button>
+  </div>
+
+  <script>
+    const gameArea = document.getElementById('game-area');
+    const startBtn = document.getElementById('start-btn');
+    const homeBtn = document.getElementById('home-btn');
+    const scoreDisplay = document.getElementById('score');
+    const gameOverMessage = document.getElementById('game-over');
+
+    let score = 0;
+    let gameInterval;
+    let isPlaying = false;
+
+    // Fonction pour créer un cercle aléatoire
+    function createCircle() {
+      const circle = document.createElement('div');
+      circle.classList.add('circle');
+
+      // Position aléatoire
+      const x = Math.random() * (gameArea.offsetWidth - 40);
+      const y = Math.random() * (gameArea.offsetHeight - 40);
+
+      circle.style.left = `${x}px`;
+      circle.style.top = `${y}px`;
+
+      // Ajoute un événement de clic
+      circle.addEventListener('click', () => {
+        score++;
+        scoreDisplay.textContent = `Score : ${score}`;
+        gameArea.removeChild(circle);
+      });
+
+      // Ajoute le cercle au jeu
+      gameArea.appendChild(circle);
+
+      // Supprime le cercle après 1,5 seconde
+      setTimeout(() => {
+        if (gameArea.contains(circle)) {
+          gameArea.removeChild(circle);
+        }
+      }, 1500);
+    }
+
+    // Démarre le jeu
+    function startGame() {
+      if (isPlaying) return;
+
+      score = 0;
+      scoreDisplay.textContent = `Score : ${score}`;
+      isPlaying = true;
+      gameOverMessage.style.display = 'none';
+      startBtn.textContent = 'En cours...';
+
+      // Génère des cercles toutes les 500 ms
+      gameInterval = setInterval(createCircle, 500);
+
+      // Arrête le jeu après 30 secondes
+      setTimeout(() => {
+        clearInterval(gameInterval);
+        isPlaying = false;
+        startBtn.textContent = 'Démarrer le jeu';
+        displayGameOverMessage();
+      }, 30000);
+    }
+
+    // Affiche un message de fin de jeu
+    function displayGameOverMessage() {
+      gameOverMessage.textContent = `Temps écoulé ! Votre score final est : ${score}`;
+      gameOverMessage.style.display = 'block';
+    }
+
+    // Écouteur pour le bouton "Démarrer"
+    startBtn.addEventListener('click', startGame);
+
+    // Redirection vers la page d'accueil
+    homeBtn.addEventListener('click', () => {
+      window.location.href = "{% url 'games' %}";;
+    });
+  </script>
+</body>
+</html>
+
