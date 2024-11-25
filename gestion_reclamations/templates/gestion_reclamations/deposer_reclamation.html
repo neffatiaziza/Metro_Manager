@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block css %}
+<style>
+    .container {
+        width: 60%;
+        margin: 5% auto;
+        padding: 2%;
+    }
+    .section-title {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .section-title .sub-style h5 {
+        color: #007bff;
+        font-size: 1.1rem;
+    }
+    .section-title h1 {
+        font-size: 2.5rem;
+        margin-top: 1rem;
+    }
+    .formbox {
+        background-color: #f8f9fa;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .formbox .form-label {
+        font-weight: bold;
+        margin-top: 1rem;
+        color: #333;
+    }
+    .formbox input,
+    .formbox select,
+    .formbox textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        margin-top: 0.5rem;
+    }
+    .formbox textarea {
+        resize: vertical;
+    }
+    .formbox button {
+        width: 100%;
+        background-color: #4caf50;
+        color: white;
+        padding: 10px;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        font-size: 1.1rem;
+        margin-top: 1.5rem;
+    }
+    .formbox button:hover {
+        background-color: #45a049;
+    }
+    .text-danger {
+        color: #d9534f;
+        font-size: 0.9rem;
+    }
+    .alert-success {
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        color: #155724;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-radius: 5px;
+    }
+    .error-list {
+        color: red;
+        font-size: 14px;
+        padding-left: 15px;
+    }
+    
+    .error {
+        margin: 5px 0;
+    }
+    
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="container-fluid service overflow-hidden py-5">
+        <div class="section-title text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="sub-style">
+                <h5 class="sub-title text-primary px-3">SmartMetro</h5>
+            </div>
+            <h1 class="display-5 mb-4">{% if edit %}Modifier la réclamation{% else %}Déposer une réclamation{% endif %}</h1>        
+        </div>
+    </div>
+
+    {% if form_saved %}
+        <div class="alert-success">Réclamation enregistrée avec succès !</div>
+    {% endif %}
+
+    <form method="post" class="formbox" action="{% url 'reclamations_deposer' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <!-- Type de réclamation -->
+        <div class="mb-3">
+            <label for="type_reclamation" class="form-label">Type de réclamation :</label>
+            <select id="type_reclamation" name="type_reclamation" class="form-control" required>
+                <option value="retard" {% if form.type_reclamation.value == "retard" %}selected{% endif %}>Retard</option>
+                <option value="accident" {% if form.type_reclamation.value == "accident" %}selected{% endif %}>Accident</option>
+                <option value="bouchon" {% if form.type_reclamation.value == "bouchon" %}selected{% endif %}>Bouchon</option>
+                <option value="zone_travaux" {% if form.type_reclamation.value == "zone_travaux" %}selected{% endif %}>Zone de travaux</option>
+                <option value="voie_fermee" {% if form.type_reclamation.value == "voie_fermee" %}selected{% endif %}>Voie fermée</option>
+                <option value="objet_sur_trajectoire" {% if form.type_reclamation.value == "objet_sur_trajectoire" %}selected{% endif %}>Objet sur trajectoire</option>
+            </select>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label for="description" class="form-label">Description :</label>
+            <textarea id="description" name="description" class="form-control" required>{% if form.description.value %}{{ form.description.value }}{% endif %}</textarea>
+        </div>
+
+        <!-- Photo -->
+        {% comment %} <div class="mb-3">
+            <label for="photo" class="form-label">Photo :</label>
+            <input type="file" name="photo" accept="image/*" id="photo" class="form-control">
+        </div> {% endcomment %}
+        <div class="mb-3">
+            <label for="photo" class="form-label">Photo :</label>
+            <input type="file" name="photo" accept="image/*" id="photo" class="form-control">
+            
+            {% if form.photo.errors %}
+                <ul class="error-list">
+                    {% for error in form.photo.errors %}
+                        <li class="error">{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>        
+
+        <!-- Message d'erreur en cas de formulaire invalide -->
+        {% if invalid_form %}
+            <p class="text-danger">Le formulaire contient des erreurs. Veuillez essayer à nouveau.</p>
+        {% endif %}
+
+        <!-- Bouton d'enregistrement -->
+        <button type="submit" class="btn btn-primary w-100">
+            {% if edit %}
+                Modifier la réclamation
+            {% else %}
+                Enregistrer la réclamation
+            {% endif %}
+        </button>
+    </form>
+</div>
+<div class="col-12 text-center mb-5">
+    <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="{% url 'reclamations_mes_reclamations' %}">Return to Claims</a>
+</div>  
+{% endblock %}

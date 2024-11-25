@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Header Start -->
+<div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Leaves</h3>
+        <ol class="breadcrumb justify-content-center text-white mb-0 wow fadeInDown" data-wow-delay="0.3s">
+            <li class="breadcrumb-item"><a href="#" class="text-white">Home</a></li>
+            <li class="breadcrumb-item"><a href="#" class="text-white">Pages</a></li>
+            <li class="breadcrumb-item active text-secondary">Leave</li>
+        </ol>
+    </div>
+</div>
+
+<div class="container-fluid service overflow-hidden py-5">
+    <div class="container py-5">
+        <div class="section-title text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="sub-style">
+                <h5 class="sub-title text-primary px-3">Our Leaves</h5>
+            </div>
+            <h1 class="display-5 mb-4">Supporting Your Well-Being and Balance</h1>
+            <p class="mb-0">Our leave options provide flexible and supportive choices for employees seeking time off.
+                Whether for personal, medical, or vacation reasons, our leave plans ensure you can take the time you
+                need to rest, recover, or recharge, all while maintaining a healthy work-life balance. Choose the leave
+                option that best suits your needs and enjoy peace of mind!</p>
+        </div>
+        
+        <form method="get" class="mb-4">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control" placeholder="Search by type, reason, or status..." value="{{ request.GET.q }}">
+                <button class="btn btn-primary" type="submit">Search</button>
+                <a href="{% url 'conges_mes_conges' %}" class="btn btn-secondary">Clear Search</a>
+            </div>
+        </form>
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Duration (Days)</th>
+                    <th>Leave Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for conge in conges %}
+                <tr>
+                    <td>{{ conge.get_type_conge_display }}</td>
+                    <td>{{ conge.description }}</td>
+                    <td>{{ conge.duree }}</td>
+                    <td>{{ conge.date_conge }}</td>
+                    <td>{{ conge.cause }}</td>
+                    <td>
+                        {% if conge.status == "APPROUVE" %}
+                        <span class="badge bg-success">{{ conge.get_status_display }}</span>
+                        {% elif conge.status == "REJETE" %}
+                        <span class="badge bg-danger">{{ conge.get_status_display }}</span>
+                        {% else %}
+                        <span class="badge bg-warning text-dark">{{ conge.get_status_display }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if conge.status in "APPROUVE REJETE" %}
+                        <a href="{% url 'generer_attestation_pdf' conge.id %}" class="btn btn-sm btn-success">Generate PDF</a>
+                        {% else %}
+                        <button class="btn btn-sm btn-secondary" disabled>PDF unavailable</button>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">No leave records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Calendar Display for Leave Dates -->
+        <div class="calendar-container mb-5" style="max-width: 800px; margin: auto;">
+            <div id="calendar"></div>
+        </div>
+    </div>
+    
+    <div class="col-12 text-center">
+        <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="{% url 'ajouter_deposer' %}">Submit Leave Request</a>
+        <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="{% url 'client:accueil' %}">Return to Main</a>
+    </div>
+</div>
+
+<!-- Adding JavaScript for Calendar (e.g., using FullCalendar) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.10.1/main.min.css">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.10.1/main.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        var leaveDates = [
+            {% for conge in conges %}
+            '{{ conge.date_conge|date:"Y-m-d" }}',
+            {% endfor %}
+        ];
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            events: [
+                {% for conge in conges %}
+                {
+                    title: '{{ conge.get_type_conge_display }}',
+                    start: '{{ conge.date_conge|date:"Y-m-d" }}',
+                    color: 'red'
+                },
+                {% endfor %}
+            ],
+            contentHeight: 'auto',
+            aspectRatio: 1.5,
+            selectable: true,
+            select: function(info) {
+                var selectedDate = info.startStr;
+                if (leaveDates.includes(selectedDate)) {
+                    alert('This date is already a leave date.');
+                } else {
+                    alert('This date is available.');
+                }
+            }
+        });
+        calendar.render();
+    });
+</script>
+{% endblock %}
