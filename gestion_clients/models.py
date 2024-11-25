@@ -2,6 +2,8 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser, Group, Permission
 from django.utils import timezone
 from django.core.validators import RegexValidator, MinLengthValidator
+from django.core.exceptions import ValidationError
+from django.utils.timezone import now
 
 
 class AppClient(AbstractUser):
@@ -71,6 +73,13 @@ class AppClient(AbstractUser):
             )
         ],
     )
+
+    # Correction ici : `date_of_birth` doit être un champ `models.DateField`, pas un formulaire
+    date_of_birth = models.DateField(
+        blank=True,  # Permet de ne pas remplir ce champ via les formulaires
+        null=True,  # Permet de stocker des valeurs NULL dans la base de données
+    )
+
     date_created = models.DateTimeField(default=timezone.now)
 
     USERNAME_FIELD = "username"
@@ -94,6 +103,47 @@ class AppClient(AbstractUser):
     def __str__(self):
         return self.first_name
 
+    def clean(self):
+        # Vérifier si la date de naissance est renseignée
+        if not self.date_of_birth:
+            raise ValidationError(
+                {"date_of_birth": "La date de naissance est obligatoire."}
+            )
+
+        # Vérifier que l'utilisateur a au moins 10 ans
+        today = timezone.now().date()
+        age = today.year - self.date_of_birth.year
+        if today.month < self.date_of_birth.month or (
+            today.month == self.date_of_birth.month
+            and today.day < self.date_of_birth.day
+        ):
+            age -= 1
+
+        if age < 10:
+            raise ValidationError(
+                {"date_of_birth": "L'utilisateur doit avoir au moins 10 ans."}
+            )
+
+    def get_age_group(self):
+        today = timezone.now().date()
+        age = today.year - self.date_of_birth.year
+        if today.month < self.date_of_birth.month or (
+            today.month == self.date_of_birth.month
+            and today.day < self.date_of_birth.day
+        ):
+            age -= 1
+
+        if age < 18:
+            return "Moins de 18 ans"
+        elif age < 30:
+            return "18-30 ans"
+        elif age < 50:
+            return "31-50 ans"
+        elif age < 70:
+            return "51-70 ans"
+        else:
+            return "Plus de 70 ans"
+
     class Meta:
         verbose_name = "Client"
 
@@ -101,7 +151,7 @@ class AppClient(AbstractUser):
 class Ticket(models.Model):
     depart = models.CharField(max_length=100)
     destination = models.CharField(max_length=100)
-    prix = models.DecimalField(max_digits=10, decimal_places=2)
+    prix = models.DecimalField(max_digits=10, decimal_places=3)
 
     def __str__(self):
         return f"Ticket de {self.depart} à {self.destination} - Prix: {self.prix} TND"

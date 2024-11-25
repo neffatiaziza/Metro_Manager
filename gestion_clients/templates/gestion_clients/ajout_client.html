@@ -2,6 +2,8 @@
 {% block content %}
 {% load widget_tweaks %}
 {% load static %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -27,11 +29,42 @@
             <h1 class="display-5 mb-4">Register Now!</h1>
         </div>
     </div>
-    {% if messages %}
-    {% for message in messages %}
-    <div class="alert alert-success">{{ message }}</div>
-    {% endfor %}
-    {% endif %}
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            {% if messages %}
+                {% for message in messages %}
+                    {% if message.tags == "success" %}
+                    Swal.fire({
+                        icon: "success",
+                        title: "{{ message }}",
+                        text: "Vous pouvez choisir où aller.",
+                        showDenyButton: true,
+                        confirmButtonText: "Home page",
+                        denyButtonText: "Get your ticket now ! ",
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Redirection vers la page d'accueil
+                            window.location.href = "{% url 'client:accueil' %}";
+                        } else if (result.isDenied) {
+                            // Redirection vers la page des tickets
+                            window.location.href = "{% url 'client:ticket' %}";
+                        }
+                    });
+                    {% elif message.tags == "error" %}
+                    Swal.fire({
+                        icon: "error",
+                        title: "Erreur",
+                        text: "{{ message }}",
+                    });
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        });
+    </script>
+    
+    
+    
+
     <form method="post" class="bg-light p-4 rounded shadow">
         {% csrf_token %}
         <div class="mb-3">
@@ -66,6 +99,13 @@
             <label for="id_phone" class="form-label">Phone</label>
             {{ form.phone|add_class:"form-control"|attr:"placeholder:Enter your phone number" }}
             {% for error in form.phone.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            <label for="id_date_of_birth" class="form-label">Date of Birth</label>
+            {{ form.date_of_birth|add_class:"form-control"|attr:"placeholder:Enter your phone number" }}
+            {% for error in form.date_of_birth.errors %}
             <div class="text-danger">{{ error }}</div>
             {% endfor %}
         </div>

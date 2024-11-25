@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Connexion</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-secondary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <div class="container-fluid bg-primary px-5 d-none d-lg-block">
+        <div class="row gx-0 align-items-center">
+            <div class="col-lg-5 text-center text-lg-start mb-lg-0">
+                <div class="d-flex">
+                    <a href="#" class="text-muted me-4"><i class="fas fa-envelope text-secondary me-2"></i>InsightBuilders@gmail.com</a>
+                    <a href="#" class="text-muted me-0"><i class="fas fa-phone-alt text-secondary me-2"></i>+01234567890</a>
+                </div>
+            </div>
+            <div class="col-lg-3 row-cols-1 text-center mb-2 mb-lg-0">
+                <div class="d-inline-flex align-items-center" style="height: 45px;">
+                    <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2" href=""><i class="fab fa-twitter fw-normal text-secondary"></i></a>
+                    <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2" href=""><i class="fab fa-facebook-f fw-normal text-secondary"></i></a>
+                    <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2" href=""><i class="fab fa-linkedin-in fw-normal text-secondary"></i></a>
+                    <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2" href=""><i class="fab fa-instagram fw-normal text-secondary"></i></a>
+                    <a class="btn btn-sm btn-outline-light btn-square rounded-circle" href=""><i class="fab fa-youtube fw-normal text-secondary"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid nav-bar p-0">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
+            <a href="" class="navbar-brand p-0">
+                <h1 class="display-5 text-secondary m-0"><img src="{% static 'img/brand-logo.png'%}" class="img-fluid" alt="">SmartMetro</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0">
+                    <a href="acceuilC.html" class="nav-item nav-link active">Mon trajet</a>
+                    <a href="contact.html" class="nav-item nav-link">Mon historique</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content rounded-0">
+                <div class="modal-header">
+                    <h4 class="modal-title text-secondary mb-0" id="exampleModalLabel">Search by keyword</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex align-items-center">
+                    <div class="input-group w-75 mx-auto d-flex">
+                        <input type="search" class="form-control p-3" placeholder="keywords" aria-describedby="search-icon-1">
+                        <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="errorModalLabel">Erreur</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    {{ error_message }}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section de sélection du trajet -->
+    <div class="container py-5">
+        <div class="section-title text-center mb-5">
+            <h1 class="display-5">Choisir votre Trajet !</h1>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <!-- Formulaire pour sélectionner le trajet -->
+                <form method="GET" action="{% url 'client:generate_pdf' %}">
+                    <!-- Combobox pour sélectionner la ligne de trajet -->
+                    <div class="mb-3">
+                        <label for="ligne" class="form-label">Ligne de trajet</label>
+                        <select class="form-select" id="ligne" name="ligne" onchange="updateDestinations()">
+                            <option value="">Choisir une ligne</option>
+                            <option value="Métro-léger">Ligne 1: Tunis Marine-BenArous</option>
+                            <option value="TGM">Ligne 2: Grand Tunis-Le Kram (TGM)</option>
+                        </select>
+                    </div>
+                    <!-- Combobox pour sélectionner le départ -->
+                    <div class="mb-3">
+                        <label for="depart" class="form-label">Départ</label>
+                        <select class="form-select" id="depart" name="depart" onchange="updatePrice()">
+                            <option value="">Choisir un départ</option>
+                        </select>
+                    </div>
+                    <!-- Combobox pour sélectionner la destination -->
+                    <div class="mb-3">
+                        <label for="destination" class="form-label">Destination</label>
+                        <select class="form-select" id="destination" name="destination" onchange="updatePrice()">
+                            <option value="">Choisir une destination</option>
+                        </select>
+                    </div>
+                    <!-- Bouton de confirmation -->
+                    <button type="submit" class="btn btn-primary w-100">Confirmer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Fin de la section de sélection du trajet -->
+    <script>
+        const prixMap = {
+            'Métro-léger': {
+                'Tunis Marine': { 'Ben Arous': 3.00, 'El Kram': 4.00 },
+                'Bab Alioua': { 'Ben Arous': 2.00, 'El Kram': 4.50 },
+                'Mohamed Manachou': { 'Ben Arous': 3.50, 'El Kram': 5.00 }
+            },
+            'TGM': {
+                'Tunis Marine': { 'Le Kram': 2.50, 'Cité des Sciences': 3.50 },
+                'Bab El Khadra': { 'Le Kram': 2.00, 'Cité des Sciences': 3.00 }
+            }
+        };
+        function updateDestinations() {
+            const lignesData = {
+                'Métro-léger': {
+                    destinations: ['Tunis Marine', 'Farhat Hached', 'Place de Barcelone', 'Bab Alioua', 'Mohamed Manachou', '13 août', 'Mohamed Ali', 'Kabaria', 'Ibn Sina', 'Ouardia 6', 'Cité Ennour', 'A. Chabbi', 'Ben Arous'],
+                    departs: ['Tunis Marine', 'Bab Alioua', 'Mohamed Manachou']
+                },
+                'TGM': {
+                    destinations: ['Tunis Marine', 'Place de Barcelone', 'Bab El Khadra', 'Cité El Khadra', 'El Kram', 'Le Kram', 'La Goulette', 'Ariana', 'Cité des Sciences', 'Cité Olympique', 'Cité des Juges'],
+                    departs: ['Tunis Marine', 'Bab El Khadra']
+                }
+            };
+            const ligne = document.getElementById("ligne").value;
+            const destinationSelect = document.getElementById("destination");
+            const departSelect = document.getElementById("depart");
+            // Vider les options de destination et de départ
+            destinationSelect.innerHTML = '<option value="">Choisir une destination</option>';
+            departSelect.innerHTML = '<option value="">Choisir un départ</option>';
+            // Ajouter les nouvelles options en fonction de la ligne choisie
+            if (ligne && lignesData[ligne]) {
+                lignesData[ligne].destinations.forEach(function(destination) {
+                    const option = document.createElement("option");
+                    option.value = destination;
+                    option.text = destination;
+                    destinationSelect.add(option);
+                });
+                lignesData[ligne].departs.forEach(function(depart) {
+                    const option = document.createElement("option");
+                    option.value = depart;
+                    option.text = depart;
+                    departSelect.add(option);
+                });
+            }
+        }
+
+        function updatePrice() {
+            const ligne = document.getElementById("ligne").value;
+            const depart = document.getElementById("depart").value;
+            const destination = document.getElementById("destination").value;
+            const prixInput = document.getElementById("prix");
+
+            if (ligne && depart && destination && prixMap[ligne][depart] && prixMap[ligne][depart][destination] !== undefined) {
+                prixInput.value = prixMap[ligne][depart][destination].toFixed(2); // Mettre à jour le prix
+            } else {
+                prixInput.value = ''; // Réinitialiser le prix si la sélection n'est pas complète
+            }
+        }
+    </script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
