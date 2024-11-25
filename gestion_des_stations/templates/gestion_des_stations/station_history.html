@@ -1,0 +1,76 @@
+{% extends 'admin/base_site.html' %}
+
+{% block content %}
+    <h1>Historique des Modifications des Stations</h1>
+    <table border="1" class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Nom de la station</th>
+                <th>Action</th>
+                <th>Modifié par</th>
+                <th>Date de modification</th>
+                <th>Données précédentes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in history %}
+                <tr>
+                    <td>{{ entry.station.nom_station }}</td>
+                    <td>{{ entry.action }}</td>
+                    <td>{{ entry.modified_by }}</td>
+                    <td>{{ entry.modification_date }}</td>
+                    <td>{{ entry.previous_data }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">Aucun historique trouvé.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Premier bouton Export PDF avec margin-right -->
+    <form method="get" action="{% url 'export_station_history_to_pdf' %}" style="display: inline-block;">
+        <button type="submit" class="btn btn-gray btn-export" style="margin-right: 15px;">
+            <i class="fa fa-file-pdf-o"></i> Export PDF
+        </button>
+    </form>
+
+    <!-- Deuxième bouton Retour à la liste des stations -->
+    <form method="get" action="{% url 'admin:gestion_des_stations_station_changelist' %}" style="display: inline-block;">
+        <button type="submit" class="btn btn-gray btn-export">
+            <i ></i> Return to station list
+        </button>
+    </form>
+{% endblock %}
+
+{% block extrahead %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .btn-export {
+            background-color: #6c757d;  /* Couleur gris similaire à Jazzmin */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-export i {
+            margin-right: 8px; /* Espace entre l'icône et le texte */
+        }
+
+        .btn-export:hover {
+            background-color: #5a6268; /* Couleur gris plus foncé au survol */
+            text-decoration: none;
+        }
+
+        .btn-export:focus {
+            outline: none;
+        }
+    </style>
+{% endblock %}
