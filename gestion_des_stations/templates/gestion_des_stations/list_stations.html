@@ -31,6 +31,30 @@
         font-style: italic;
         color: #888;
     }
+
+    .filter-form {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .filter-form input {
+        padding: 10px;
+        width: 250px;
+        margin-right: 10px;
+        border: 1px solid #ddd;
+    }
+
+    .filter-form button {
+        padding: 10px 20px;
+        border: 1px solid #ddd;
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+    }
+
+    .filter-form button:hover {
+        background-color: #0056b3;
+    }
 </style>
 
 <!-- Header Start -->
@@ -55,6 +79,17 @@
             <h1 class="display-5 mb-4">Connecting You to Your Destination Seamlessly</h1>
             <p class="mb-0">Our stations provide convenient, well-equipped locations designed to enhance your travel experience. With accessible facilities, seamless connections, and a commitment to safety and comfort, our stations are the gateway to your journey. Explore our network and find the station that best suits your travel needs!</p>
         </div>
+
+        <!-- Filter Form Start -->
+        <div class="filter-form">
+            <form method="get" action="{% url 'afficher_stations' %}">
+                <input type="text" name="emplacement" placeholder="Filter by Location" value="{{ request.GET.emplacement }}">
+                <button type="submit">Filter</button>
+            </form>
+        </div>
+        
+        <!-- Filter Form End -->
+
         <table>
             <thead>
                 <tr>
@@ -79,8 +114,13 @@
                 {% endfor %}
             </tbody>
         </table>
+       
     </div>
     <div class="col-12 text-center">
+        <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="{% url 'station_map' %}">View Stations on Map</a>
+    </div>
+    
+    <div class="col-12 text-center" style="margin-top: 20px;">
         <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="{% url 'client:accueil' %}">Return to Main</a>
     </div>
 </div>
