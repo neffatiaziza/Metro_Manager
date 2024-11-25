@@ -12,28 +12,71 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('gestion_metro', '0001_initial'),
-        ('gestion_clients', '0001_initial'),
+        ("gestion_metro", "0001_initial"),
+        ("gestion_clients", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Personnel',
+            name="Personnel",
             fields=[
-                ('appclient_ptr', models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to=settings.AUTH_USER_MODEL)),
-                ('birthday', models.DateField(validators=[gestion_personnels.models.validate_birthday])),
-                ('poste', models.CharField(choices=[('chauffeur', 'Chauffeur'), ('controlleur', 'Controlleur')], max_length=100, validators=[gestion_personnels.models.validate_poste])),
-                ('statut_emploi', models.CharField(choices=[('ACTIF', 'Actif'), ('INACTIF', 'Inactif'), ('CONGE', 'En congé'), ('SUSPENDU', 'Suspendu')], default='ACTIF', max_length=20)),
-                ('date_embauche', models.DateField(auto_now_add=True)),
-                ('date_modification', models.DateTimeField(auto_now=True)),
-                ('metro', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='gestion_metro.metro')),
+                (
+                    "appclient_ptr",
+                    models.OneToOneField(
+                        auto_created=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        parent_link=True,
+                        primary_key=True,
+                        serialize=False,
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
+                (
+                    "birthday",
+                    models.DateField(
+                        validators=[gestion_personnels.models.validate_birthday]
+                    ),
+                ),
+                (
+                    "poste",
+                    models.CharField(
+                        choices=[
+                            ("chauffeur", "Chauffeur"),
+                            ("controlleur", "Controlleur"),
+                        ],
+                        max_length=100,
+                        validators=[gestion_personnels.models.validate_poste],
+                    ),
+                ),
+                (
+                    "statut_emploi",
+                    models.CharField(
+                        choices=[
+                            ("ACTIF", "Actif"),
+                            ("INACTIF", "Inactif"),
+                            ("CONGE", "En congé"),
+                            ("SUSPENDU", "Suspendu"),
+                        ],
+                        default="ACTIF",
+                        max_length=20,
+                    ),
+                ),
+                ("date_embauche", models.DateField(auto_now_add=True)),
+                ("date_modification", models.DateTimeField(auto_now=True)),
+                (
+                    "metro",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="gestion_metro.metro",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Personnel',
+                "verbose_name": "Personnel",
             },
-            bases=('gestion_clients.appclient',),
+            bases=("gestion_clients.appclient",),
             managers=[
-                ('objects', django.contrib.auth.models.UserManager()),
+                ("objects", django.contrib.auth.models.UserManager()),
             ],
         ),
     ]

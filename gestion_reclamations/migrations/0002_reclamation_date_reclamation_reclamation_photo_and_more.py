@@ -8,23 +8,31 @@ import gestion_reclamations.models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_reclamations', '0001_initial'),
+        ("gestion_reclamations", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='reclamation',
-            name='date_reclamation',
+            model_name="reclamation",
+            name="date_reclamation",
             field=models.DateTimeField(default=django.utils.timezone.now),
         ),
         migrations.AddField(
-            model_name='reclamation',
-            name='photo',
-            field=models.ImageField(blank=True, null=True, upload_to='uploads/reclamations/', validators=[gestion_reclamations.models.validate_image_size, gestion_reclamations.models.validate_image_type]),
+            model_name="reclamation",
+            name="photo",
+            field=models.ImageField(
+                blank=True,
+                null=True,
+                upload_to="uploads/reclamations/",
+                validators=[
+                    gestion_reclamations.models.validate_image_size,
+                    gestion_reclamations.models.validate_image_type,
+                ],
+            ),
         ),
         migrations.AddField(
-            model_name='reclamation',
-            name='reponse',
+            model_name="reclamation",
+            name="reponse",
             field=models.TextField(blank=True, null=True),
         ),
     ]

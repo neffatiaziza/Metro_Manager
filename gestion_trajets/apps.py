@@ -2,5 +2,5 @@ from django.apps import AppConfig
 
 
 class GestionTrajetsConfig(AppConfig):
-    default_auto_field = 'django.db.models.BigAutoField'
-    name = 'gestion_trajets'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "gestion_trajets"

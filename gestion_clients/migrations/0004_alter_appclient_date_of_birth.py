@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_clients', '0003_alter_ticket_prix'),
+        ("gestion_clients", "0003_alter_ticket_prix"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='appclient',
-            name='date_of_birth',
+            model_name="appclient",
+            name="date_of_birth",
             field=models.DateField(),
         ),
     ]

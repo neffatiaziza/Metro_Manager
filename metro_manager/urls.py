@@ -14,19 +14,20 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', include('gestion_clients.urls')),
-    path('abonnements/', include('gestion_abonnements.urls')),
-    path('metro/', include('gestion_metro.urls')),
-    path('trajets/', include('gestion_trajets.urls')),
-    path('personnels/', include('gestion_personnels.urls')),
-    path('stations/', include('gestion_des_stations.urls')),
-    path('conge/', include('gestion_conge.urls')),
-    path('reclamations/', include('gestion_reclamations.urls')),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) 
+    path("admin/", admin.site.urls),
+    path("", include("gestion_clients.urls")),
+    path("abonnements/", include("gestion_abonnements.urls")),
+    path("metro/", include("gestion_metro.urls")),
+    path("trajets/", include("gestion_trajets.urls")),
+    path("personnels/", include("gestion_personnels.urls")),
+    path("stations/", include("gestion_des_stations.urls")),
+    path("conge/", include("gestion_conge.urls")),
+    path("reclamations/", include("gestion_reclamations.urls")),
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

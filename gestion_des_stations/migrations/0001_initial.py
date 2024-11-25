@@ -8,22 +8,47 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Station',
+            name="Station",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nom_station', models.CharField(max_length=200, validators=[gestion_des_stations.models.validate_nom_station])),
-                ('emplacement', models.CharField(max_length=200)),
-                ('status', models.CharField(max_length=100, validators=[gestion_des_stations.models.validate_status])),
-                ('type', models.CharField(max_length=100, validators=[gestion_des_stations.models.validate_type])),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "nom_station",
+                    models.CharField(
+                        max_length=200,
+                        validators=[gestion_des_stations.models.validate_nom_station],
+                    ),
+                ),
+                ("emplacement", models.CharField(max_length=200)),
+                (
+                    "status",
+                    models.CharField(
+                        max_length=100,
+                        validators=[gestion_des_stations.models.validate_status],
+                    ),
+                ),
+                (
+                    "type",
+                    models.CharField(
+                        max_length=100,
+                        validators=[gestion_des_stations.models.validate_type],
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Station',
-                'verbose_name_plural': 'Stations',
+                "verbose_name": "Station",
+                "verbose_name_plural": "Stations",
             },
         ),
     ]

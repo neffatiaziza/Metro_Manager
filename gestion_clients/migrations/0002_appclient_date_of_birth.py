@@ -7,13 +7,13 @@ import django.utils.timezone
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_clients', '0001_initial'),
+        ("gestion_clients", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='appclient',
-            name='date_of_birth',
+            model_name="appclient",
+            name="date_of_birth",
             field=models.DateField(default=django.utils.timezone.now),
         ),
     ]

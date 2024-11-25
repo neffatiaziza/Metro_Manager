@@ -10,21 +10,74 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('gestion_des_stations', '0001_initial'),
+        ("gestion_des_stations", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Metro',
+            name="Metro",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('numero_metro', models.IntegerField(unique=True, validators=[gestion_metro.models.validate_numero_metro], verbose_name='numero')),
-                ('day', models.DateField(null=True, validators=[gestion_metro.models.validate_future_date])),
-                ('time', models.TimeField(null=True, validators=[gestion_metro.models.validate_time])),
-                ('etat', models.CharField(choices=[('Fonctionnel', 'Fonctionnel'), ('Non-Fonctionnel', 'Non-Fonctionnel')], max_length=100)),
-                ('message', models.TextField(blank=True, null=True, verbose_name='message')),
-                ('arrival_station', models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, related_name='station_arrival', to='gestion_des_stations.station')),
-                ('departure_station', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='station_departure', to='gestion_des_stations.station')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "numero_metro",
+                    models.IntegerField(
+                        unique=True,
+                        validators=[gestion_metro.models.validate_numero_metro],
+                        verbose_name="numero",
+                    ),
+                ),
+                (
+                    "day",
+                    models.DateField(
+                        null=True,
+                        validators=[gestion_metro.models.validate_future_date],
+                    ),
+                ),
+                (
+                    "time",
+                    models.TimeField(
+                        null=True, validators=[gestion_metro.models.validate_time]
+                    ),
+                ),
+                (
+                    "etat",
+                    models.CharField(
+                        choices=[
+                            ("Fonctionnel", "Fonctionnel"),
+                            ("Non-Fonctionnel", "Non-Fonctionnel"),
+                        ],
+                        max_length=100,
+                    ),
+                ),
+                (
+                    "message",
+                    models.TextField(blank=True, null=True, verbose_name="message"),
+                ),
+                (
+                    "arrival_station",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="station_arrival",
+                        to="gestion_des_stations.station",
+                    ),
+                ),
+                (
+                    "departure_station",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="station_departure",
+                        to="gestion_des_stations.station",
+                    ),
+                ),
             ],
         ),
     ]

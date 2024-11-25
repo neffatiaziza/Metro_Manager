@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Trajet 
+from .models import Trajet
 
 
 # Register your models here.

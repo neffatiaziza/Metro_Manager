@@ -15,13 +15,46 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='Reclamation',
+            name="Reclamation",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('type_reclamation', models.CharField(choices=[('retard', 'Retard'), ('accident', 'Accident'), ('bouchon', 'Bouchon'), ('zone_travaux', 'Zone de travaux'), ('voie_fermee', 'Voie fermée'), ('objet_sur_trajectoir', 'Objet sur trajectoir')], max_length=50)),
-                ('description', models.TextField()),
-                ('etat', models.CharField(choices=[('en_attente', 'En attente'), ('resolue', 'Résolue')], max_length=50)),
-                ('client', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "type_reclamation",
+                    models.CharField(
+                        choices=[
+                            ("retard", "Retard"),
+                            ("accident", "Accident"),
+                            ("bouchon", "Bouchon"),
+                            ("zone_travaux", "Zone de travaux"),
+                            ("voie_fermee", "Voie fermée"),
+                            ("objet_sur_trajectoir", "Objet sur trajectoir"),
+                        ],
+                        max_length=50,
+                    ),
+                ),
+                ("description", models.TextField()),
+                (
+                    "etat",
+                    models.CharField(
+                        choices=[("en_attente", "En attente"), ("resolue", "Résolue")],
+                        max_length=50,
+                    ),
+                ),
+                (
+                    "client",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
         ),
     ]

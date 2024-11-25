@@ -18,7 +18,7 @@ from io import BytesIO
 from datetime import timedelta
 from django.db.models.functions import TruncDay
 from django.db.models import Count
-from .models import AppClient,Ticket  # Ajoute cette ligne
+from .models import AppClient, Ticket  # Ajoute cette ligne
 from reportlab.lib.pagesizes import letter
 import os
 from django.conf import settings
@@ -35,68 +35,79 @@ from django.utils import timezone
 
 
 def ajouter_client(request):
-    if request.method == 'POST':
+    if request.method == "POST":
         form = ClientForm(request.POST)
         if form.is_valid():
             try:
                 form.save()
-                messages.success(request, "Le compte a été créé avec succès!")  # Ajout du message
-                return render(request, 'gestion_clients/ajout_client.html', {'form': ClientForm(), 'success': True})
+                messages.success(
+                    request, "Le compte a été créé avec succès!"
+                )  # Ajout du message
+                return render(
+                    request,
+                    "gestion_clients/ajout_client.html",
+                    {"form": ClientForm(), "success": True},
+                )
             except IntegrityError:
                 messages.error(request, "Une erreur d'intégrité s'est produite.")
         else:
             messages.error(request, "Veuillez corriger les erreurs dans le formulaire.")
     else:
         form = ClientForm()
-    
-    return render(request, 'gestion_clients/ajout_client.html', {'form': form})
+
+    return render(request, "gestion_clients/ajout_client.html", {"form": form})
 
 
 from django.shortcuts import render
+
+
 def accueil(request):
-    return render(request, 'gestion_clients/acceuilC.html')
+    return render(request, "gestion_clients/acceuilC.html")
 
 
 def connecter(request):
-    if request.method == 'POST':
-        email = request.POST['username']
-        password = request.POST['password']
+    if request.method == "POST":
+        email = request.POST["username"]
+        password = request.POST["password"]
 
         # Essayer de récupérer l'utilisateur avec l'email
         try:
             client = AppClient.objects.get(email=email)
         except AppClient.DoesNotExist:
             messages.error(request, "Email incorrect.")  # Email non trouvé
-            return render(request, 'gestion_clients/connecter.html')
+            return render(request, "gestion_clients/connecter.html")
 
         # Authentifier l'utilisateur en utilisant le mot de passe haché
         if client.check_password(password):  # Vérifier si le mot de passe est correct
             # Connecter l'utilisateur en utilisant la session
-            login(request, client)  # Utilise la fonction `login` de Django pour se connecter
-            return redirect('client:ticket')  # Rediriger vers la page ticket.html
+            login(
+                request, client
+            )  # Utilise la fonction `login` de Django pour se connecter
+            return redirect("client:ticket")  # Rediriger vers la page ticket.html
         else:
             messages.error(request, "Mot de passe incorrect.")  # Mot de passe incorrect
 
-    return render(request, 'gestion_clients/connecter.html')
+    return render(request, "gestion_clients/connecter.html")
 
 
 def ticket(request):
     # Récupérer tous les points de départ et destination uniques depuis la base de données
-    departs = Ticket.objects.values_list('depart', flat=True).distinct()
-    destinations = Ticket.objects.values_list('destination', flat=True).distinct()
+    departs = Ticket.objects.values_list("depart", flat=True).distinct()
+    destinations = Ticket.objects.values_list("destination", flat=True).distinct()
 
     context = {
-        'departs': departs,
-        'destinations': destinations,
+        "departs": departs,
+        "destinations": destinations,
     }
-    
-    return render(request, 'gestion_clients/ticket.html', context)
+
+    return render(request, "gestion_clients/ticket.html", context)
+
 
 def generate_pdf(request):
     # Récupérer les informations de départ et de destination
-    depart = request.GET.get('depart')
-    destination = request.GET.get('destination')
-    today_date = datetime.today().strftime('%d/%m/%Y')  # Date actuelle
+    depart = request.GET.get("depart")
+    destination = request.GET.get("destination")
+    today_date = datetime.today().strftime("%d/%m/%Y")  # Date actuelle
 
     # Recherche du ticket correspondant dans la base de données
     try:
@@ -104,11 +115,11 @@ def generate_pdf(request):
         prix = ticket.prix
     except Ticket.DoesNotExist:
         prix = "Prix non défini"
-    
+
     # Préparer la réponse HTTP
-    response = HttpResponse(content_type='application/pdf')
-    response['Content-Disposition'] = 'attachment; filename="ticket.pdf"'
-    
+    response = HttpResponse(content_type="application/pdf")
+    response["Content-Disposition"] = 'attachment; filename="ticket.pdf"'
+
     # Initialiser le document PDF
     p = canvas.Canvas(response, pagesize=letter)
     width, height = letter
@@ -158,11 +169,12 @@ def generate_pdf(request):
     p.save()
     return response
 
+
 @staff_member_required
 def get_clients_per_day_chart(self, request, clients):
     # Récupérer les filtres de date
-    date_filter = request.GET.get('date_created__gte')  # Date de début
-    end_date_filter = request.GET.get('date_created__lte')  # Date de fin
+    date_filter = request.GET.get("date_created__gte")  # Date de début
+    end_date_filter = request.GET.get("date_created__lte")  # Date de fin
 
     # Définir la plage de dates en fonction des filtres ou par défaut
     if date_filter and end_date_filter:
@@ -174,12 +186,18 @@ def get_clients_per_day_chart(self, request, clients):
         end_date = today
 
     # Filtrer les clients par date
-    filtered_clients = clients.filter(date_created__date__gte=start_date, date_created__date__lte=end_date)
+    filtered_clients = clients.filter(
+        date_created__date__gte=start_date, date_created__date__lte=end_date
+    )
 
     # Obtenir les données pour le graphique
-    date_range = [start_date + timedelta(days=i) for i in range((end_date - start_date).days + 1)]
+    date_range = [
+        start_date + timedelta(days=i) for i in range((end_date - start_date).days + 1)
+    ]
     clients_count = {
-        date.strftime("%Y-%m-%d"): filtered_clients.filter(date_created__date=date).count()
+        date.strftime("%Y-%m-%d"): filtered_clients.filter(
+            date_created__date=date
+        ).count()
         for date in date_range
     }
 
@@ -187,19 +205,19 @@ def get_clients_per_day_chart(self, request, clients):
     trace = go.Bar(
         x=list(clients_count.keys()),
         y=list(clients_count.values()),
-        name='Clients ajoutés par jour',
-        marker=dict(color='rgb(99, 110, 250)')
+        name="Clients ajoutés par jour",
+        marker=dict(color="rgb(99, 110, 250)"),
     )
     layout = go.Layout(
-        title='Clients ajoutés :',
-        xaxis=dict(title='Date'),
-        yaxis=dict(title='Nombre de clients ajoutés'),
-        template='plotly_white',
+        title="Clients ajoutés :",
+        xaxis=dict(title="Date"),
+        yaxis=dict(title="Nombre de clients ajoutés"),
+        template="plotly_white",
         width=1200,
         height=700,
         margin=dict(l=50, r=50, b=50, t=50),  # Marges personnalisées
     )
 
-    return json.dumps({"data": [trace], "layout": layout}, cls=plotly.utils.PlotlyJSONEncoder)
-
-
+    return json.dumps(
+        {"data": [trace], "layout": layout}, cls=plotly.utils.PlotlyJSONEncoder
+    )

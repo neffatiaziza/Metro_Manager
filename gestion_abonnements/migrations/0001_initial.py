@@ -17,34 +17,128 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='Abonnement',
+            name="Abonnement",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=128, validators=[gestion_abonnements.models.titleValidation])),
-                ('type_abonnement', models.CharField(choices=[('mensuel', 'Mensuel'), ('annual', 'Annuel'), ('etudiant', 'Etudiant')], max_length=20, verbose_name="Type d'abonnement")),
-                ('duree_abonnement', models.IntegerField(verbose_name="Duree d'abonnement (En Jours)")),
-                ('prix_abonnement', models.DecimalField(decimal_places=2, max_digits=10, verbose_name="Prix d'abonnement (En $)")),
-                ('statut_abonnement', models.TextField(validators=[django.core.validators.MinLengthValidator(55)], verbose_name="Statut d'abonnement")),
-                ('Confirmed', models.BooleanField(default=False)),
-                ('created_at', models.DateTimeField(auto_now_add=True, verbose_name="Date de creation d'Abonnement")),
-                ('updated_at', models.DateTimeField(auto_now=True, verbose_name="Date de modification d'abonnement")),
-                ('ends_at', models.DateTimeField(validators=[gestion_abonnements.models.EndDateValidation], verbose_name="Date de fin de validité de l'abonnement")),
-                ('program', models.FileField(upload_to='gestion_abonnements/Images/', validators=[django.core.validators.FileExtensionValidator(allowed_extensions=['png', 'jpg', 'jpeg'], message='Invalid file extension. \nPlease upload a file with one of the following extensions: .jpg, .jpeg, or .png.')])),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "title",
+                    models.CharField(
+                        max_length=128,
+                        validators=[gestion_abonnements.models.titleValidation],
+                    ),
+                ),
+                (
+                    "type_abonnement",
+                    models.CharField(
+                        choices=[
+                            ("mensuel", "Mensuel"),
+                            ("annual", "Annuel"),
+                            ("etudiant", "Etudiant"),
+                        ],
+                        max_length=20,
+                        verbose_name="Type d'abonnement",
+                    ),
+                ),
+                (
+                    "duree_abonnement",
+                    models.IntegerField(verbose_name="Duree d'abonnement (En Jours)"),
+                ),
+                (
+                    "prix_abonnement",
+                    models.DecimalField(
+                        decimal_places=2,
+                        max_digits=10,
+                        verbose_name="Prix d'abonnement (En $)",
+                    ),
+                ),
+                (
+                    "statut_abonnement",
+                    models.TextField(
+                        validators=[django.core.validators.MinLengthValidator(55)],
+                        verbose_name="Statut d'abonnement",
+                    ),
+                ),
+                ("Confirmed", models.BooleanField(default=False)),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        auto_now_add=True, verbose_name="Date de creation d'Abonnement"
+                    ),
+                ),
+                (
+                    "updated_at",
+                    models.DateTimeField(
+                        auto_now=True, verbose_name="Date de modification d'abonnement"
+                    ),
+                ),
+                (
+                    "ends_at",
+                    models.DateTimeField(
+                        validators=[gestion_abonnements.models.EndDateValidation],
+                        verbose_name="Date de fin de validité de l'abonnement",
+                    ),
+                ),
+                (
+                    "program",
+                    models.FileField(
+                        upload_to="gestion_abonnements/Images/",
+                        validators=[
+                            django.core.validators.FileExtensionValidator(
+                                allowed_extensions=["png", "jpg", "jpeg"],
+                                message="Invalid file extension. \nPlease upload a file with one of the following extensions: .jpg, .jpeg, or .png.",
+                            )
+                        ],
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='Achat',
+            name="Achat",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('date_achat', models.DateTimeField(auto_now_add=True)),
-                ('renouvellement_auto', models.BooleanField(default=True)),
-                ('abonnement', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='achats', to='gestion_abonnements.abonnement')),
-                ('client', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='achats', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("date_achat", models.DateTimeField(auto_now_add=True)),
+                ("renouvellement_auto", models.BooleanField(default=True)),
+                (
+                    "abonnement",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="achats",
+                        to="gestion_abonnements.abonnement",
+                    ),
+                ),
+                (
+                    "client",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="achats",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
         ),
         migrations.AddField(
-            model_name='abonnement',
-            name='Abonnements',
-            field=models.ManyToManyField(related_name='registrations', through='gestion_abonnements.Achat', to=settings.AUTH_USER_MODEL),
+            model_name="abonnement",
+            name="Abonnements",
+            field=models.ManyToManyField(
+                related_name="registrations",
+                through="gestion_abonnements.Achat",
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
     ]

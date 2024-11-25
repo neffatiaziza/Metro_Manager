@@ -10,29 +10,77 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('gestion_des_stations', '0001_initial'),
+        ("gestion_des_stations", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Trajet',
+            name="Trajet",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('ligne_trajet', models.CharField(max_length=100)),
-                ('statut_trajet', models.CharField(max_length=100)),
-                ('date_trajet', models.DateField(default=datetime.date.today)),
-                ('duree_trajet', models.IntegerField(null=True)),
-                ('prix_trajet', models.FloatField(null=True)),
-                ('station_arrivee', models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, related_name='station_arrivee', to='gestion_des_stations.station')),
-                ('station_depart', models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, related_name='station_depart', to='gestion_des_stations.station')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("ligne_trajet", models.CharField(max_length=100)),
+                ("statut_trajet", models.CharField(max_length=100)),
+                ("date_trajet", models.DateField(default=datetime.date.today)),
+                ("duree_trajet", models.IntegerField(null=True)),
+                ("prix_trajet", models.FloatField(null=True)),
+                (
+                    "station_arrivee",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="station_arrivee",
+                        to="gestion_des_stations.station",
+                    ),
+                ),
+                (
+                    "station_depart",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="station_depart",
+                        to="gestion_des_stations.station",
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='StationsRelation',
+            name="StationsRelation",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('station_arrivee', models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, related_name='station_arrivee_relation', to='gestion_des_stations.station')),
-                ('station_depart', models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, related_name='station_depart_relation', to='gestion_des_stations.station')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "station_arrivee",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="station_arrivee_relation",
+                        to="gestion_des_stations.station",
+                    ),
+                ),
+                (
+                    "station_depart",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="station_depart_relation",
+                        to="gestion_des_stations.station",
+                    ),
+                ),
             ],
         ),
     ]

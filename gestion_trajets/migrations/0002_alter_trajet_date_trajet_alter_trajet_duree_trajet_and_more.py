@@ -9,38 +9,85 @@ import gestion_trajets.models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('gestion_des_stations', '0001_initial'),
-        ('gestion_trajets', '0001_initial'),
+        ("gestion_des_stations", "0001_initial"),
+        ("gestion_trajets", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='trajet',
-            name='date_trajet',
-            field=models.DateField(default=datetime.date.today, validators=[gestion_trajets.models.validate_future_date]),
+            model_name="trajet",
+            name="date_trajet",
+            field=models.DateField(
+                default=datetime.date.today,
+                validators=[gestion_trajets.models.validate_future_date],
+            ),
         ),
         migrations.AlterField(
-            model_name='trajet',
-            name='duree_trajet',
-            field=models.IntegerField(null=True, validators=[django.core.validators.MinValueValidator(1, message='La durée doit être supérieure à 0 minutes.'), django.core.validators.MaxValueValidator(1440, message='La durée ne peut pas dépasser 24 heures (1440 minutes).')]),
+            model_name="trajet",
+            name="duree_trajet",
+            field=models.IntegerField(
+                null=True,
+                validators=[
+                    django.core.validators.MinValueValidator(
+                        1, message="La durée doit être supérieure à 0 minutes."
+                    ),
+                    django.core.validators.MaxValueValidator(
+                        1440,
+                        message="La durée ne peut pas dépasser 24 heures (1440 minutes).",
+                    ),
+                ],
+            ),
         ),
         migrations.AlterField(
-            model_name='trajet',
-            name='ligne_trajet',
-            field=models.CharField(max_length=100, validators=[gestion_trajets.models.validate_ligne_trajet, django.core.validators.RegexValidator(message='La ligne de trajet ne peut contenir que des lettres, chiffres, espaces et tirets.', regex='^[A-Za-z0-9\\s-]+$')]),
+            model_name="trajet",
+            name="ligne_trajet",
+            field=models.CharField(
+                max_length=100,
+                validators=[
+                    gestion_trajets.models.validate_ligne_trajet,
+                    django.core.validators.RegexValidator(
+                        message="La ligne de trajet ne peut contenir que des lettres, chiffres, espaces et tirets.",
+                        regex="^[A-Za-z0-9\\s-]+$",
+                    ),
+                ],
+            ),
         ),
         migrations.AlterField(
-            model_name='trajet',
-            name='prix_trajet',
-            field=models.FloatField(null=True, validators=[django.core.validators.MinValueValidator(0.0, message='Le prix ne peut pas être négatif.'), django.core.validators.MaxValueValidator(1000.0, message='Le prix ne peut pas dépasser 1000.')]),
+            model_name="trajet",
+            name="prix_trajet",
+            field=models.FloatField(
+                null=True,
+                validators=[
+                    django.core.validators.MinValueValidator(
+                        0.0, message="Le prix ne peut pas être négatif."
+                    ),
+                    django.core.validators.MaxValueValidator(
+                        1000.0, message="Le prix ne peut pas dépasser 1000."
+                    ),
+                ],
+            ),
         ),
         migrations.AlterField(
-            model_name='trajet',
-            name='statut_trajet',
-            field=models.CharField(choices=[('PLANIFIE', 'Planifié'), ('EN_COURS', 'En cours'), ('TERMINE', 'Terminé'), ('ANNULE', 'Annulé')], max_length=100, validators=[django.core.validators.RegexValidator(message='Statut invalide.', regex='^(PLANIFIE|EN_COURS|TERMINE|ANNULE)$')]),
+            model_name="trajet",
+            name="statut_trajet",
+            field=models.CharField(
+                choices=[
+                    ("PLANIFIE", "Planifié"),
+                    ("EN_COURS", "En cours"),
+                    ("TERMINE", "Terminé"),
+                    ("ANNULE", "Annulé"),
+                ],
+                max_length=100,
+                validators=[
+                    django.core.validators.RegexValidator(
+                        message="Statut invalide.",
+                        regex="^(PLANIFIE|EN_COURS|TERMINE|ANNULE)$",
+                    )
+                ],
+            ),
         ),
         migrations.AlterUniqueTogether(
-            name='stationsrelation',
-            unique_together={('station_depart', 'station_arrivee')},
+            name="stationsrelation",
+            unique_together={("station_depart", "station_arrivee")},
         ),
     ]
