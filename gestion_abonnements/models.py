@@ -53,7 +53,7 @@ class Abonnement(models.Model):
 
 	Abonnements = models.ManyToManyField(AppClient,through='Achat', related_name='registrations')
 
-	ratings = models.ManyToManyField(AppClient,through='Rating', related_name='ratings')
+	ratings = models.ManyToManyField(AppClient,through='Rating', related_name='ratings_abonnement')
 
 	def __str__(self):
 		return self.title
