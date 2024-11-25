@@ -33,7 +33,7 @@
                 <div class="col-md-6 col-lg-6 col-xl-6 wow fadeInUp" data-wow-delay="0.1s"> <!-- Adjust column size to 6 for 2 per row -->
                     <div class="office-item p-5"> <!-- Increased padding for larger items -->
                         <div class="office-img mb-4">
-                            <img src="{{ achat.abonnement.program.url }}" class="img-fluid w-100 rounded" alt="">
+                            <img src="{{ achat.Qr_achat.url }}" class="img-fluid w-100 rounded" alt="">
                         </div>
                         <div class="office-content d-flex flex-column">
                             <a href="{% url 'detail_registrations' achat.abonnement.id %}" class="text-secondary fs-5 mb-2">{{ achat.abonnement.title }}</a>
@@ -82,6 +82,24 @@
                     </div>
                 </div>
                 {% endfor %}
+                <div class="d-flex justify-content-center mt-4">
+                    {% if page_obj.paginator.num_pages > 1 %} 
+                        <ul class="pagination" id="pagination">
+                            <li class="page-item mx-2">
+                                <a class="btn btn-primary border-secondary rounded-pill py-3 px-5" 
+                                   href="?page={% if page_obj.has_previous %}{{ page_obj.previous_page_number }}{% else %}{{ page_obj.paginator.num_pages }}{% endif %}">
+                                    <i class="fas fa-arrow-left"></i>
+                                </a>
+                            </li>
+                            <li class="page-item mx-2">
+                                <a class="btn btn-primary border-secondary rounded-pill py-3 px-5" 
+                                   href="?page={% if page_obj.has_next %}{{ page_obj.next_page_number }}{% else %}1{% endif %}">
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    {% endif %}
+                </div>
             </div>
                 <div class="col-12 pt-5 wow zoomIn" data-wow-delay="0.1s">
                     <div class="rounded h-100">

@@ -1,73 +1,95 @@
 from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import ListView, DeleteView, UpdateView
+from django.views.generic import ListView ,DeleteView ,DetailView
 from django.shortcuts import get_object_or_404, redirect
 from django.core.paginator import Paginator
 from .models import *
 from django.core.mail import send_mail
 from django.conf import settings
+from django.db.models import Q
+from  math import floor 
 
 # Create your views here.
 
-
-class AbonnementListView(ListView):
+class AbonnementListView(ListView) :
 
     model = Abonnement
 
-    template_name = "gestion_abonnements/index.html"
+    template_name = 'gestion_abonnements/index.html'
 
-    context_object_name = "Subs"
+    context_object_name = 'Subs'
+
+    paginate_by = 3
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-
-        context["Annual_count"] = Abonnement.objects.filter(
-            Confirmed=True, type_abonnement="annual"
-        ).count()
-        context["Mensuel_count"] = Abonnement.objects.filter(
-            Confirmed=True, type_abonnement="mensuel"
-        ).count()
-        context["Etudiant_count"] = Abonnement.objects.filter(
-            Confirmed=True, type_abonnement="etudiant"
-        ).count()
-
+    
+        context['Annual_count'] = Abonnement.objects.filter(Confirmed=True,type_abonnement="annual").count()
+        context['Mensuel_count'] = Abonnement.objects.filter(Confirmed=True,type_abonnement="mensuel").count()
+        context['Etudiant_count'] = Abonnement.objects.filter(Confirmed=True,type_abonnement="etudiant").count()
+        ratings_pref = Rating.objects.all()[:8]
+        for rating in ratings_pref :
+            rating.rates = range(rating.rate)
+        
+        context['Ratings'] = ratings_pref
+        
         return context
 
     def get_queryset(self):
-        return Abonnement.objects.filter(Confirmed=True).order_by("prix_abonnement")
-
-
-class AbonnementDetailsView(DeleteView):
-
+        return Abonnement.objects.filter(Confirmed=True).order_by('prix_abonnement')
+    
+class AbonnementDetailsView(DetailView) :
+    
     model = Abonnement
 
-    template_name = "gestion_abonnements/undindex.html"
+    template_name = 'gestion_abonnements/undindex.html'
 
-    context_object_name = "Subscription"
+    context_object_name = 'Subscription'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         abo = self.get_object()
 
-        other_abs = Abonnement.objects.exclude(id=abo.id)[:4]
+        other_abs = Abonnement.objects.exclude(id=abo.id)[:4] 
 
         for abonnement in other_abs:
 
-            title_parts = abonnement.title.split(" ", 1)
+            title_parts = abonnement.title.split(' ', 1)
 
             abonnement.first_part = title_parts[0]
-            abonnement.rest = title_parts[1]
+            abonnement.rest = title_parts[1] 
 
-        context["Other_abs"] = other_abs
+        
+        context['Other_abs'] = other_abs
+
 
         user = self.request.user
-        context["Status"] = Achat.objects.filter(client=user, abonnement=abo).exists()
+        context['Status'] = Achat.objects.filter(client=user ,abonnement=abo).exists()
+ 
+        Ratings = Rating.objects.filter(abonnement=abo)
+        rate_value = 0
+        for rate in Ratings :
+            rate_value += rate.rate
+        n_rates = Rating.objects.filter(abonnement=abo).count()
 
+        if n_rates :
+            context['Crate'] = True
+            
+            average_rating = rate_value / n_rates
+
+            if average_rating % 1 != 0:
+                context['add_half'] = True
+            else:
+                context['add_half'] = False
+
+            context['rating'] = range(floor(average_rating))
+
+        else :
+            context['Crate'] = False
+            
         return context
-
-
+    
 # Mailing
-
 
 def SendMailVerif(reg, user):
 
@@ -96,7 +118,7 @@ def SendMailVerif(reg, user):
     Best regards,  
     Metro Service Team  
     support@metroapp.com | +123 456 7890  
-    [Your Metro App Link]
+    http://127.0.0.1:8000
     """
     try:
         send_mail(subject, message, settings.EMAIL_HOST_USER, [user.email])
@@ -104,27 +126,32 @@ def SendMailVerif(reg, user):
         print(f"Error sending email: {e}")
 
 
-def AchatProcess(request, regis_id):
 
-    user = request.user
 
+    
+def AchatProcess(request ,regis_id) :
+    
+    user=request.user
+    
     registration = get_object_or_404(Abonnement, id=regis_id)
 
     if not user.registrations.filter(id=registration.id).exists():
+        
+        reg = Achat.objects.create(client=user,abonnement=registration)
 
-        reg = Achat.objects.create(client=user, abonnement=registration)
-        SendMailVerif(reg, user)
+        SendMailVerif(reg ,user)
         reg.save()
-
-    return redirect("list_registrations")
-
+    
+    return redirect('detail_registrations' , registration.id)
 
 class PurchaseListView(ListView):
     model = Achat
 
-    context_object_name = "Achats"
+    context_object_name = 'Achats'
 
-    template_name = "gestion_abonnements/purchases.html"
+    paginate_by = 2
+
+    template_name = 'gestion_abonnements/purchases.html'
 
     def get_queryset(self):
 
@@ -132,13 +159,11 @@ class PurchaseListView(ListView):
 
         user = self.request.user
 
-        achats = Achat.objects.filter(client=user).order_by("date_achat")
+        achats = Achat.objects.filter(client=user).order_by('date_achat')
 
-        for achat in achats:
+        for achat in achats :
 
-            achat.du_expiration = achat.abonnement.duree_abonnement - (
-                (today - achat.date_achat).days
-            )
+            achat.du_expiration = achat.abonnement.duree_abonnement - ( ( today - achat.date_achat ).days )
 
         return achats
 
@@ -146,17 +171,80 @@ class PurchaseListView(ListView):
 class PurchaseDeleteView(DeleteView):
     model = Achat
 
-    template_name = "gestion_abonnements/purchases.html"
-    success_url = reverse_lazy("purchases")
+    template_name = 'gestion_abonnements/purchases.html'
+    success_url = reverse_lazy('purchases')
+
 
 
 def UpdatePurchase(request, achat_id):
     achat = get_object_or_404(Achat, id=achat_id)
 
-    if request.method == "POST":
-
-        renouvellement_auto = "renouvellement_auto" in request.POST
+    if request.method == 'POST':
+        
+        renouvellement_auto = 'renouvellement_auto' in request.POST
         achat.renouvellement_auto = renouvellement_auto
         achat.save()
 
-    return redirect("purchases")
+    return redirect('purchases')
+
+
+def RateProcess(request, reg_id):
+    abonnement = get_object_or_404(Abonnement, id=reg_id)
+
+    if request.method == 'POST':
+        
+        rate = request.POST.get('rating') 
+        description = request.POST.get('description')
+
+        Rating.objects.create(
+            client=request.user, 
+            abonnement=abonnement,
+            description=description,
+            rate=rate
+        )
+
+    return redirect('detail_registrations' ,reg_id)
+
+
+def FilterAbonnements(request):
+    search_at = request.POST.get('type_abonnement', '')  
+    search_opd = request.POST.get('order_by', 'prix_abonnement') 
+    search_odpd = request.POST.get('order_direction', '') 
+    search_atl = request.POST.get('Filter', '') 
+
+    print(f'{search_at} ,{search_opd} ,{search_odpd} ,{search_atl}')
+
+    Abo = Abonnement.objects.all()
+
+    if search_at or search_atl:
+        Abo = Abo.filter(
+            Q(type_abonnement__icontains=search_at) ,
+            Q(title__icontains=search_atl)
+        )
+
+    if search_opd:
+        if search_odpd == 'desc':
+            Abo = Abo.order_by(f'-{search_opd}')  
+        else:
+            Abo = Abo.order_by(search_opd) 
+
+    return render(request, 'gestion_abonnements/index.html', {'Subs': Abo})
+
+ 
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
