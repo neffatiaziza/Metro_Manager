@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+</style>
+<div class="container-fluid trajet-statistics p-5">
+    <h1 class="mb-4">Trajet Statistics Dashboard</h1>
+    
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">Overall Statistics</div>
+                <div class="card-body">
+                    <p>Total Trajets: <strong>{{ total_trajets }}</strong></p>
+                    <p>Active Trajets: <strong>{{ active_trajets_count }}</strong></p>
+                    <p>Average Distance: <strong>{{ avg_distance }} km</strong></p>
+                    <p>Average Duration: <strong>{{ avg_duration }} mins</strong></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">Trajet Status Distribution</div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Count</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for status in status_distribution %}
+                            <tr>
+                                <td>{{ status.statut_trajet }}</td>
+                                <td>{{ status.count }}</td>
+                                <td>{{ status.percentage|floatformat:2 }}%</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">Top Departure Stations</div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Station</th>
+                                <th>Trajet Count</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for station in top_depart_stations %}
+                            <tr>
+                                <td>{{ station.station_depart__nom_station }}</td>
+                                <td>{{ station.count }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">Top Arrival Stations</div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Station</th>
+                                <th>Trajet Count</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for station in top_arrival_stations %}
+                            <tr>
+                                <td>{{ station.station_arrivee__nom_station }}</td>
+                                <td>{{ station.count }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">Recent Trajets</div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Départ</th>
+                                <th>Arrivée</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for trajet in recent_trajets %}
+                            <tr>
+                                <td>{{ trajet.date_trajet }}</td>
+                                <td>{{ trajet.station_depart.nom_station }}</td>
+                                <td>{{ trajet.station_arrivee.nom_station }}</td>
+                                <td>{{ trajet.statut_trajet }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid trajet-statistics p-5">
+    <h1 class="mb-4">Tableau de Bord Détaillé des Trajets</h1>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">Distribution des Statuts de Trajet</div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="statusPieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">Trajets Mensuels</div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="monthlyBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">Top 10 Stations</div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="stationsBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">Prix Total par Ligne de Trajet</div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="prixBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Status Pie Chart
+    const ctxStatus = document.getElementById('statusPieChart').getContext('2d');
+    new Chart(ctxStatus, {
+        type: 'pie',
+        data: {{ status_chart_data|safe }},
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                title: {
+                    display: true,
+                    text: 'Distribution des Statuts de Trajet'
+                }
+            }
+        }
+    });
+
+    // Monthly Bar Chart
+    const ctxMonthly = document.getElementById('monthlyBarChart').getContext('2d');
+    new Chart(ctxMonthly, {
+        type: 'bar',
+        data: {{ monthly_chart_data|safe }},
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Nombre de Trajets'
+                    }
+                }
+            },
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Trajets Mensuels'
+                }
+            }
+        }
+    });
+
+    // Stations Bar Chart
+    const ctxStations = document.getElementById('stationsBarChart').getContext('2d');
+    new Chart(ctxStations, {
+        type: 'bar',
+        data: {{ stations_chart_data|safe }},
+        options: {
+            indexAxis: 'y', // Horizontal bar chart
+            responsive: true,
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Nombre de Trajets'
+                    }
+                }
+            },
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Top 10 Stations'
+                }
+            }
+        }
+    });
+
+    // Prix Bar Chart
+    const ctxPrix = document.getElementById('prixBarChart').getContext('2d');
+    new Chart(ctxPrix, {
+        type: 'bar',
+        data: {{ prix_chart_data|safe }},
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Prix Total (€)'
+                    }
+                }
+            },
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Prix Total par Ligne de Trajet'
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

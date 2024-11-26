@@ -122,6 +122,13 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+# MAILING DATA 
+EMAIL_HOST = 'live.smtp.mailtrap.io'
+EMAIL_HOST_USER = 'api'
+EMAIL_HOST_PASSWORD = 'a4591191568b4a8ea92c2f3fd5bcbe28'
+EMAIL_PORT = '587'
+
+
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
 
