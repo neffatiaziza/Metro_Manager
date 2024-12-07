@@ -77,8 +77,8 @@ class ReclamationAdmin(admin.ModelAdmin):
         if not obj.pk:
             obj.client = request.user  # Associe l'utilisateur connecté comme client
             obj.etat = obj.EN_ATTENTE  # Par défaut "en attente"
-            
-
+        
+    
         # Si l'admin ajoute une réponse
         if obj.reponse and obj.etat == obj.EN_ATTENTE:
             obj.etat = obj.RESOLUE 
@@ -97,8 +97,8 @@ class ReclamationAdmin(admin.ModelAdmin):
     "Cordialement,\n"
     "[Nom de l’entreprise]",
     "neffatiaziza5@gmail.com",  # Remplace par l'email de l'expéditeur
-    [obj.client.email],
-    fail_silently=True,
+    ["neffatiaziza5@gmail.com"],
+    fail_silently=False,
     html_message=f"Bonjour {obj.client.first_name.capitalize()} {obj.client.last_name.capitalize()},<br><br>"
                  f"Nous souhaitons vous informer qu'une réponse a été apportée à votre réclamation soumise le {obj.date_reclamation.strftime('%Y-%m-%d %H:%M:%S')}.<br><br>"
                  f"Détails de votre réclamation :<br>"

@@ -123,11 +123,12 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 # MAILING DATA 
-EMAIL_HOST = 'live.smtp.mailtrap.io'
-EMAIL_HOST_USER = 'api'
-EMAIL_HOST_PASSWORD = 'a4591191568b4a8ea92c2f3fd5bcbe28'
-EMAIL_PORT = '587'
-
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_USE_TLS = True
+EMAIL_PORT = 587
+EMAIL_HOST_USER = 'neffatiaziza5@gmail.com'
+EMAIL_HOST_PASSWORD = 'yxfo bfyu hbtm xgkc' 
 
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/

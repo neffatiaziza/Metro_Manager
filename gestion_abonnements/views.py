@@ -131,6 +131,8 @@ def SendMailVerif(reg, user):
     
 def AchatProcess(request ,regis_id) :
     
+    
+    print(regis_id)
     user=request.user
     
     registration = get_object_or_404(Abonnement, id=regis_id)

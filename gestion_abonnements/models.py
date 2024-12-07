@@ -7,8 +7,7 @@ from datetime import timedelta
 import qrcode
 from io import BytesIO
 from django.core.files import File
-from PIL import ImageDraw ,Image
-
+from PIL import Image
 
 
 def titleValidation(input):
@@ -98,11 +97,28 @@ class Achat(models.Model):
 	def save(self ,*args ,**kwargs ):
 
 		qr_image = qrcode.make(f'{self.client.id}-{self.abonnement.id}')
-		qr_obj = Image.new('RGB' ,(300,300) ,'white')
-		qr_obj.paste(qr_image)
+
+			# Ensure qr_image is an RGB image
+		if qr_image.mode != 'RGB':
+			qr_image = qr_image.convert('RGB')
+
+# Create a new white canvas to paste the QR code on
+		qr_obj = Image.new('RGB', (300, 300), 'white')
+
+		# Calculate the position to center the QR code on the canvas
+		qr_width, qr_height = qr_image.size
+		x_offset = (300 - qr_width) // 2
+		y_offset = (300 - qr_height) // 2
+
+		# Paste the QR code onto the white canvas
+		qr_obj.paste(qr_image, (x_offset, y_offset))
+
+		# Save the final image to a file-like object
 		file_name = f'{self.client.id}-{self.abonnement.id}-qr.png'
 		stream = BytesIO()
-		qr_obj.save(stream ,'PNG')
+		qr_obj.save(stream, 'PNG')
+		stream.seek(0)
+
 		self.Qr_achat.save(file_name ,File(stream) ,save=False)
 		qr_obj.close()
 		super().save(*args ,**kwargs)
