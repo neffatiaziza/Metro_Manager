@@ -1,0 +1,111 @@
+<!-- templates/gestion_metro/rate_metro.html -->
+{% extends 'base.html' %}
+
+<head>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        .rating-stars {
+            display: flex;
+            justify-content: space-between;
+            max-width: 200px;
+            margin: 10px 0;
+        }
+        .rating-stars input[type="radio"] {
+            display: none;
+        }
+        .rating-stars label {
+            font-size: 2rem;
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .rating-stars label:hover, .rating-stars input[type="radio"]:checked ~ label {
+            color: #FFD700; /* Gold color */
+        }
+        .form-container {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-container h2 {
+            color: #007BFF;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-container button {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .form-container button:hover {
+            background-color: #0056b3;
+        }
+        .form-container .form-group {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+{% block content %}
+<div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Metros</h3>
+        <ol class="breadcrumb justify-content-center text-white mb-0 wow fadeInDown" data-wow-delay="0.3s">
+            <li class="breadcrumb-item"><a href="#" class="text-white">Home</a></li>
+            <li class="breadcrumb-item"><a href="#" class="text-white">Pages</a></li>
+            <li class="breadcrumb-item active text-secondary">Transit</li>
+        </ol>
+    </div>
+</div>
+<!-- Header End -->
+
+       
+        <!-- Countries We Offer Start -->
+<div class="container-fluid country overflow-hidden py-5">
+    <div class="container py-5">
+        <div class="section-title text-center wow fadeInUp" data-wow-delay="0.1s" style="margin-bottom: 70px;">
+            <div class="sub-style">
+                <h5 class="sub-title text-primary px-3">Our Metros</h5>
+            </div>
+            <h1 class="display-5 mb-4">Evaluate metro N° {{ metro.numero_metro }} </h1>
+            <p class="mb-0">Our metros provide fast, reliable, and eco-friendly travel options for daily commuters. Experience the convenience of frequent and seamless connections, with modern facilities designed to make your journey comfortable. Explore the metro lines that best suit your needs and travel with ease!</p>
+        </div>
+<div class="container py-5">
+    <div class="form-container">
+        
+        <form method="post">
+            {% csrf_token %}
+          
+            {{ form.as_p }}
+            
+            <div class="form-group text-end">
+                <button type="submit" class="btn btn-primary">Send evaluation</button>
+                <a href="{% url 'metro_list' %}" class="btn btn-primary">Cancel</a>
+            </div>
+            
+        </form>
+    </div>
+</div>
+<div class="col-12 text-center">
+    <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="{% url 'client:accueil' %}">Return to Main</a>
+</div>
+<br><br>
+</div>
+
+<script>
+// Smooth scroll to top function
+document.getElementById("backToTop").addEventListener("click", function (event) {
+    event.preventDefault(); // Prevent the default anchor behavior
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth" // Enables smooth scrolling
+    });
+});
+</script>
+{% endblock %}

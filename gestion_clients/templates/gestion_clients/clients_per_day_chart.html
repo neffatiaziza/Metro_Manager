@@ -1,0 +1,20 @@
+{% extends "admin/change_list.html" %}
+
+{% block content %}
+  <!-- Afficher le tableau des clients -->
+  {{ block.super }}
+
+  <!-- Section pour afficher le graphique -->
+  <div class="module">
+    <h2>Statistiques : Clients ajoutés par jour</h2>
+    <div id="chart"></div>
+  </div>
+
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <script type="text/javascript">
+    // Charger les données du graphique depuis Django
+    var graphData = {{ clients_chart|safe }};
+    // Créer le graphique avec Plotly
+    Plotly.newPlot('chart', graphData.data, graphData.layout);
+  </script>
+{% endblock %}

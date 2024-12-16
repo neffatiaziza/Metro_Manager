@@ -1,0 +1,171 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  th,
+  td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+
+  th {
+    background-color: #f2f2f2;
+  }
+
+  tr:hover {
+    background-color: #f5f5f5;
+  }
+
+  .no-station {
+    text-align: center;
+    font-style: italic;
+    color: #888;
+  }
+</style>
+
+<!-- Header Start -->
+<div class="container-fluid bg-breadcrumb">
+  <div class="container text-center py-5" style="max-width: 900px">
+    <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">
+      Nos Trajets
+    </h3>
+    <ol
+      class="breadcrumb justify-content-center text-white mb-0 wow fadeInDown"
+      data-wow-delay="0.3s"
+    >
+      <li class="breadcrumb-item"><a href="#" class="text-white">Home</a></li>
+      <li class="breadcrumb-item"><a href="#" class="text-white">Pages</a></li>
+      <li class="breadcrumb-item active text-secondary">Trajets</li>
+    </ol>
+  </div>
+</div>
+<!-- Header End -->
+
+<div class="container-fluid service overflow-hidden py-5">
+  <div class="container py-5">
+    <div
+      class="section-title text-center mb-5 wow fadeInUp"
+      data-wow-delay="0.1s"
+    >
+      <div class="sub-style">
+        <h5 class="sub-title text-primary px-3">Nos Trajets</h5>
+      </div>
+      <h1 class="display-5 mb-4">
+        Vous Connecter à Votre Destination Sans Effort
+      </h1>
+      <p class="mb-0">
+        Nos trajets offrent des liaisons pratiques et bien équipées conçues pour
+        améliorer votre expérience de voyage. Avec des installations
+        accessibles, des connexions fluides et un engagement envers la sécurité
+        et le confort, nos trajets sont la porte d'entrée de votre voyage.
+        Explorez notre réseau et trouvez le trajet qui répond le mieux à vos
+        besoins de voyage!
+      </p>
+    </div>
+    <div class="search-container">
+      <input
+        type="text"
+        id="searchInput"
+        onkeyup="searchTrajets()"
+        placeholder="Search trajets..."
+      />
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Départ</th>
+          <th>Arrivée</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody id="trajetsTableBody">
+        {% for trajet in trajets %}
+        <tr
+          onclick="window.location.href='{% url 'detail_trajet' trajet.id %}'"
+          style="cursor: pointer"
+          data-depart="{{ trajet.station_depart.nom_station }}"
+          data-arrivee="{{ trajet.station_arrivee.nom_station }}"
+          data-statut="{{ trajet.statut_trajet }}"
+        >
+          <td>{{ trajet.station_depart.nom_station }}</td>
+          <td>{{ trajet.station_arrivee.nom_station }}</td>
+          <td>{{ trajet.statut_trajet }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" class="no-station">
+            Unfortunately, no trajets available at the moment.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="col-12 text-center">
+    <a
+      class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp"
+      data-wow-delay="0.1s"
+      href="{% url 'client:accueil' %}"
+      >Return to Main</a
+    >
+  </div>
+</div>
+
+<script>
+  function searchTrajets() {
+    // Get the input value and convert to lowercase for case-insensitive search
+    var input = document.getElementById("searchInput");
+    var filter = input.value.toLowerCase();
+
+    // Get the table body and all rows
+    var tableBody = document.getElementById("trajetsTableBody");
+    var rows = tableBody.getElementsByTagName("tr");
+
+    // Loop through all table rows
+    for (var i = 0; i < rows.length; i++) {
+      var rowVisible = false;
+
+      // Check if the row is not the "no trajets" empty state row
+      if (!rows[i].classList.contains("no-station")) {
+        // Get search-relevant attributes
+        var depart = rows[i].getAttribute("data-depart").toLowerCase();
+        var arrivee = rows[i].getAttribute("data-arrivee").toLowerCase();
+        var statut = rows[i].getAttribute("data-statut").toLowerCase();
+
+        // Check if any of the attributes match the search input
+        if (
+          depart.includes(filter) ||
+          arrivee.includes(filter) ||
+          statut.includes(filter)
+        ) {
+          rows[i].style.display = "";
+          rowVisible = true;
+        } else {
+          rows[i].style.display = "none";
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  .search-container {
+    margin-bottom: 15px;
+  }
+  #searchInput {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+</style>
+
+{% endblock %}

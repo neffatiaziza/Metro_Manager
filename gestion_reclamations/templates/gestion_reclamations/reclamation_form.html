@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block css %}
+<style>
+    .container {
+        width: 60%;
+        margin: 5% auto;
+        padding: 2%;
+    }
+    .section-title {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .section-title .sub-style h5 {
+        color: #007bff;
+        font-size: 1.1rem;
+    }
+    .section-title h1 {
+        font-size: 2.5rem;
+        margin-top: 1rem;
+    }
+    .formbox {
+        background-color: #f8f9fa;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .formbox .form-label {
+        font-weight: bold;
+        margin-top: 1rem;
+        color: #333;
+    }
+    .formbox input,
+    .formbox select,
+    .formbox textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        margin-top: 0.5rem;
+    }
+    .formbox textarea {
+        resize: vertical;
+    }
+    .formbox button {
+        width: 100%;
+        background-color: #4caf50;
+        color: white;
+        padding: 10px;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        font-size: 1.1rem;
+        margin-top: 1.5rem;
+    }
+    .formbox button:hover {
+        background-color: #45a049;
+    }
+    .text-danger {
+        color: #d9534f;
+        font-size: 0.9rem;
+    }
+    .alert-success {
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        color: #155724;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-radius: 5px;
+    }
+    .back-button {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        font-size: 1.1rem;
+        text-align: center;
+        border-radius: 5px;
+        text-decoration: none;
+        margin-top: 20px;
+    }
+    .back-button:hover {
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-breadcrumb">
+        <div class="container text-center py-5" style="max-width: 900px;">
+            <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Your Claims</h3>
+            <ol class="breadcrumb justify-content-center text-white mb-0 wow fadeInDown" data-wow-delay="0.3s">
+                <li class="breadcrumb-item"><a href="#" class="text-white">Home</a></li>
+                <li class="breadcrumb-item"><a href="#" class="text-white">Pages</a></li>
+                <li class="breadcrumb-item active text-secondary">Claim</li>
+            </ol>
+        </div>
+    </div>
+    <!-- Header End -->
+
+    <div class="container-fluid service overflow-hidden py-5">
+        <div class="container py-5">
+            <div class="section-title text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="sub-style">
+                    <h5 class="sub-title text-primary px-3">Update Your Claim</h5>
+                </div>
+                <h1 class="display-5 mb-4">Streamlining the Resolution Process</h1>
+                <p class="mb-0">Our claim update service provides a seamless and efficient way to manage your claims. With intuitive features, you can effortlessly submit updated information, monitor the progress of your claim, and ensure prompt resolution. Our dedicated team is committed to addressing your concerns with the highest level of professionalism, ensuring a smooth and effective experience. Update your claim with confidence, knowing that we are here to support you at every step !</p>
+            </div>
+
+    {% if form_saved %}
+    <div class="alert-success">Claim successfully recorded!</div>
+    {% endif %}
+
+<form method="post" class="formbox" action="{% url 'reclamation-edit' pk=reclamation.pk %}" enctype="multipart/form-data">
+      {% csrf_token %}
+
+        <!-- Type de réclamation -->
+        <div class="mb-3">
+            <label for="type_reclamation" class="form-label">Claim Type:</label>
+            <select id="type_reclamation" name="type_reclamation" class="form-control" required>
+                <option value="retard" {% if form.type_reclamation.value == "retard" %}selected{% endif %}>Delay</option>
+                <option value="accident" {% if form.type_reclamation.value == "accident" %}selected{% endif %}>Accident</option>
+                <option value="bouchon" {% if form.type_reclamation.value == "bouchon" %}selected{% endif %}>Traffic Jam</option>
+                <option value="zone_travaux" {% if form.type_reclamation.value == "zone_travaux" %}selected{% endif %}>Construction Zone</option>
+                <option value="voie_fermee" {% if form.type_reclamation.value == "voie_fermee" %}selected{% endif %}>Closed Track</option>
+                <option value="objet_sur_trajectoire" {% if form.type_reclamation.value == "objet_sur_trajectoire" %}selected{% endif %}>Object on Track</option>
+            </select>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label for="description" class="form-label">Description :</label>
+            <textarea id="description" name="description" class="form-control" required>{% if form.description.value %}{{ form.description.value }}{% endif %}</textarea>
+        </div>
+
+        <!-- Photo -->
+        <div class="mb-3">
+            <label for="photo" class="form-label">Photo :</label>
+            <input type="file" name="photo" accept="image/*" id="photo" class="form-control">
+        </div>
+
+        <!-- Message d'erreur en cas de formulaire invalide -->
+        {% if invalid_form %}
+        <p class="text-danger">The form contains errors. Please try again.</p>
+        {% endif %}
+
+        <!-- Bouton d'enregistrement -->
+        <button type="submit" class="btn btn-primary w-100">
+            Save Changes
+        </button>
+    </form>
+
+    <!-- Retour à mes réclamations -->
+    <a href="{% url 'reclamations_mes_reclamations' %}" class="back-button">Back to My Claims</a>
+</div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load widget_tweaks %}
+{% load static %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="errorModalLabel">Erreur</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                {{ error_message }}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container py-5">
+    <div class="container-fluid service overflow-hidden py-5">
+        <div class="section-title text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="sub-style">
+                <h5 class="sub-title text-primary px-3">SmartMetro</h5>
+            </div>
+            <h1 class="display-5 mb-4">Register Now!</h1>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            {% if messages %}
+                {% for message in messages %}
+                    {% if message.tags == "success" %}
+                    Swal.fire({
+                        icon: "success",
+                        title: "{{ message }}",
+                        text: "Vous pouvez choisir où aller.",
+                        showDenyButton: true,
+                        confirmButtonText: "Home page",
+                        denyButtonText: "Get your ticket now ! ",
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Redirection vers la page d'accueil
+                            window.location.href = "{% url 'client:accueil' %}";
+                        } else if (result.isDenied) {
+                            // Redirection vers la page des tickets
+                            window.location.href = "{% url 'client:ticket' %}";
+                        }
+                    });
+                    {% elif message.tags == "error" %}
+                    Swal.fire({
+                        icon: "error",
+                        title: "Erreur",
+                        text: "{{ message }}",
+                    });
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        });
+    </script>
+    
+    
+    
+
+    <form method="post" class="bg-light p-4 rounded shadow">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="id_username" class="form-label">User name</label>
+            {{ form.username|add_class:"form-control"|attr:"placeholder:Enter your username" }}
+            {% for error in form.username.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            <label for="id_first_name" class="form-label">First Name</label>
+            {{ form.first_name|add_class:"form-control"|attr:"placeholder:Enter your first name" }}
+            {% for error in form.first_name.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            <label for="id_last_name" class="form-label">Last Name</label>
+            {{ form.last_name|add_class:"form-control"|attr:"placeholder:Enter your last name" }}
+            {% for error in form.last_name.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            <label for="id_email" class="form-label">Email</label>
+            {{ form.email|add_class:"form-control"|attr:"placeholder:Enter your email" }}
+            {% for error in form.email.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            <label for="id_phone" class="form-label">Phone</label>
+            {{ form.phone|add_class:"form-control"|attr:"placeholder:Enter your phone number" }}
+            {% for error in form.phone.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            <label for="id_date_of_birth" class="form-label">Date of Birth</label>
+            {{ form.date_of_birth|add_class:"form-control"|attr:"placeholder:Enter your phone number" }}
+            {% for error in form.date_of_birth.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            <label for="id_password" class="form-label">Password</label>
+            {{ form.password|add_class:"form-control"|attr:"placeholder:Enter your password" }}
+            {% for error in form.password.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            <label for="id_adress" class="form-label">Address</label>
+            {{ form.adress|add_class:"form-control"|attr:"placeholder:Enter your address" }}
+            {% for error in form.adress.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Create</button>
+    </form>
+</div>
+<script>
+    $(document).ready(function () {
+        {% if error_message %}
+        $('#errorModal').modal('show');
+        {% endif %}
+    });
+</script>
+</body>
+
+</html>
+
+{% endblock %}

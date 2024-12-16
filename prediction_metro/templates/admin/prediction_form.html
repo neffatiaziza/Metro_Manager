@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prédiction</title>
+
+    <!-- Lien vers le CDN de Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Lien vers Font Awesome pour les icônes -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            color: #000;
+            text-align: center;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 999;
+        }
+
+        .back-button a {
+            background-color: #ff6f61; 
+            color: #fff;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.4s ease, transform 0.3s ease;
+        }
+
+        .back-button a:hover {
+            background-color: #d9534f; 
+            transform: scale(1.1);
+        }
+
+        .card {
+            background: #f8d7da;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin-top: 100px;
+        }
+
+        .card-body {
+            padding: 40px 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ff6f61;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            background-color: #5cb85c; 
+            border-color: #4cae4c;
+            color: #fff;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #4cae4c;
+            transform: scale(1.05);
+        }
+
+        .text-info {
+            font-weight: bold;
+            font-size: 1.7rem;
+        }
+
+        .text-info i {
+            margin-right: 15px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: #000;
+            font-size: 16px;
+        }
+
+        .footer a {
+            color: #ff6f61;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .animated-text {
+            animation: slideUp 2s ease-out infinite alternate;
+            color: #ff6f61;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        @keyframes slideUp {
+            0% {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Style for the metro image */
+        .metro-image {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            width: 250px; /* Adjusted size */
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .metro-image:hover {
+            transform: scale(1.1);
+        }
+
+        /* Style pour le formulaire et espacement */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .btn-block {
+            border-radius: 50px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Bouton de retour -->
+    <div class="back-button">
+        <a href="../admin/prediction_metro/predicting/">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="animated-text">
+                            <i class="fas fa-subway"></i> Prédiction du Métro
+                        </h1>
+
+                        <!-- Formulaire avec Bootstrap -->
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                {{ form.as_p }}
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block w-100">
+                                <i class="fas fa-magic"></i> Prédiction
+                            </button>
+                        </form>
+
+                        {% if prediction is not None %}
+                            <div class="mt-4">
+                                <h2 class="text-info">
+                                    {% if prediction == 0 %}
+                                        <i class="fas fa-check-circle"></i> Le métro est en bon état
+                                    {% elif prediction == 1 %}
+                                        <i class="fas fa-exclamation-triangle"></i> Le métro va se dégrader
+                                    {% endif %}
+                                </h2>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image of the metro -->
+    <img src="../../static/img/image.png" alt="Metro" class="metro-image">
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>Powered by <a href="https://www.example.com">Metro Tracker</a></p>
+    </div>
+
+    <!-- Lien vers le CDN de Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte des Stations</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+
+        /* Style du conteneur principal des barres de recherche */
+        .search-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        /* Style des boîtes de recherche */
+        .search-box {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        input {
+            padding: 8px;
+            width: 70%;
+        }
+
+        button {
+            padding: 8px 16px;
+            cursor: pointer;
+            background-color: #003366;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Carte des Stations</h1>
+
+    <!-- Conteneur des barres de recherche -->
+    <div class="search-container">
+        <!-- Recherche par localisation -->
+        <div class="search-box">
+            <input type="text" id="location" placeholder="Entrez votre localisation (ex. Ariana)" />
+            <button onclick="searchStation()">Trouver l'itinéraire</button>
+        </div>
+
+        <!-- Recherche par nom de station -->
+        <div class="search-box">
+            <input type="text" id="station-name" placeholder="Entrez le nom de la station" />
+            <button onclick="searchStationByName()">Rechercher la station</button>
+        </div>
+    </div>
+    
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script> <!-- Ajoutez la bibliothèque de routage -->
+    
+    <script>
+        // Initialiser la carte
+        const map = L.map('map').setView([36.8065, 10.1815], 12); // Coordonnées par défaut (Tunis)
+
+        // Ajouter des tuiles OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        let stations = []; // Tableau pour stocker les données des stations
+        let markers = []; // Tableau pour stocker les marqueurs
+        
+        // Récupérer les données des stations via l'API
+        fetch('/stations/stations/data/')
+            .then(response => response.json())
+            .then(data => {
+                stations = data; // Stocker les données des stations
+                stations.forEach(station => {
+                    const marker = L.marker([station.latitude, station.longitude])
+                        .addTo(map)
+                        .bindPopup(`<b>${station.nom_station}</b><br>Status: ${station.status}<br>Type: ${station.type}`)
+                        .on('click', function() {
+                            map.setView([station.latitude, station.longitude], 14);  // Centrer et zoomer sur la station
+                        });
+                    
+                    markers.push(marker); // Ajouter le marqueur au tableau
+                });
+            })
+            .catch(error => console.error('Erreur lors de la récupération des données des stations:', error));
+
+        // Fonction pour calculer la distance entre deux points géographiques (en mètres)
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371e3; // Rayon de la Terre en mètres
+            const φ1 = lat1 * Math.PI / 180;
+            const φ2 = lat2 * Math.PI / 180;
+            const Δφ = (lat2 - lat1) * Math.PI / 180;
+            const Δλ = (lon2 - lon1) * Math.PI / 180;
+
+            const a = Math.sin(Δφ / 2) * Math.sin(Δφ / 2) +
+                      Math.cos(φ1) * Math.cos(φ2) *
+                      Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+            return R * c; // Distance en mètres
+        }
+
+        // Fonction pour trouver la station la plus proche
+        function findClosestStation(userLat, userLng) {
+            let closestStation = null;
+            let minDistance = Infinity;
+
+            stations.forEach(station => {
+                const distance = calculateDistance(userLat, userLng, station.latitude, station.longitude);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestStation = station;
+                }
+            });
+
+            return closestStation;
+        }
+
+        // Fonction pour récupérer les coordonnées à partir du nom de la localisation (via un service de géocodage)
+        function getCoordinates(locationName) {
+            const apiUrl = `https://nominatim.openstreetmap.org/search?q=${locationName}&format=json&addressdetails=1&limit=1`;
+
+            return fetch(apiUrl)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        const lat = parseFloat(data[0].lat);
+                        const lon = parseFloat(data[0].lon);
+                        return { lat, lon };
+                    } else {
+                        throw new Error("Localisation non trouvée");
+                    }
+                })
+                .catch(error => {
+                    alert("Erreur lors de la récupération des coordonnées : " + error.message);
+                    return null;
+                });
+        }
+
+        // Fonction pour afficher l'itinéraire
+        async function searchStation() {
+            const locationName = document.getElementById('location').value;
+
+            if (!locationName) {
+                alert("Veuillez entrer un nom de localisation.");
+                return;
+            }
+
+            // Obtenir les coordonnées de la localisation saisie
+            const coords = await getCoordinates(locationName);
+
+            if (!coords) return; // Si la localisation n'est pas trouvée, on arrête
+
+            const userLat = coords.lat;
+            const userLng = coords.lon;
+
+            // Ajouter un marqueur pour la position de l'utilisateur
+            const userMarker = L.marker([userLat, userLng])
+                .addTo(map)
+                .bindPopup(`<b>Vous êtes ici</b><br>Localisation: ${locationName}`)
+                .openPopup();
+
+            // Trouver la station la plus proche
+            const closestStation = findClosestStation(userLat, userLng);
+
+            // Effacer les anciens itinéraires
+            map.eachLayer(function(layer) {
+                if (layer instanceof L.Routing.Control) {
+                    map.removeLayer(layer);
+                }
+            });
+
+            // Calculer et afficher le chemin vers la station la plus proche
+            if (closestStation) {
+                // Marquer la station la plus proche
+                const stationMarker = L.marker([closestStation.latitude, closestStation.longitude])
+                    .addTo(map)
+                    .bindPopup(`<b>Station la plus proche: ${closestStation.nom_station}</b><br>Status: ${closestStation.status}`)
+                    .openPopup();
+
+                L.Routing.control({
+                    waypoints: [
+                        L.latLng(userLat, userLng),
+                        L.latLng(closestStation.latitude, closestStation.longitude)
+                    ],
+                    routeWhileDragging: true
+                }).addTo(map);
+            } else {
+                alert("Aucune station trouvée.");
+            }
+        }
+
+        // Fonction pour rechercher une station par son nom
+        function searchStationByName() {
+            const stationName = document.getElementById('station-name').value.toLowerCase();
+
+            // Effacer les anciens marqueurs
+            markers.forEach(marker => map.removeLayer(marker));
+
+            const filteredStations = stations.filter(station => 
+                station.nom_station.toLowerCase().includes(stationName)
+            );
+
+            // Afficher les stations filtrées
+            filteredStations.forEach(station => {
+                const marker = L.marker([station.latitude, station.longitude])
+                    .addTo(map)
+                    .bindPopup(`<b>${station.nom_station}</b><br>Status: ${station.status}<br>Type: ${station.type}`)
+                    .on('click', function() {
+                        map.setView([station.latitude, station.longitude], 14);  // Centrer et zoomer sur la station
+                    });
+            });
+
+            if (filteredStations.length === 0) {
+                alert("Aucune station trouvée avec ce nom.");
+            } else {
+                // Si une station a été trouvée, centrer et zoomer sur la première station
+                const firstStation = filteredStations[0];
+                map.setView([firstStation.latitude, firstStation.longitude], 14); // Zoom sur la première station
+            }
+        }
+    </script>
+</body>
+<div class="col-12 text-center" style="margin-top: 20px;">
+    <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="{% url 'afficher_stations' %}">Return to station list</a>
+</div>
+</html>
+{% endblock %}

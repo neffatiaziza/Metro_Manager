@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+
+<!-- Header Start -->
+<div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Metros</h3>
+        <ol class="breadcrumb justify-content-center text-white mb-0 wow fadeInDown" data-wow-delay="0.3s">
+            <li class="breadcrumb-item"><a href="#" class="text-white">Home</a></li>
+            <li class="breadcrumb-item"><a href="#" class="text-white">Pages</a></li>
+            <li class="breadcrumb-item active text-secondary">Transit</li>
+        </ol>
+    </div>
+</div>
+<!-- Header End -->
+
+       
+        <!-- Countries We Offer Start -->
+<div class="container-fluid country overflow-hidden py-5">
+    <div class="container py-5">
+        <div class="section-title text-center wow fadeInUp" data-wow-delay="0.1s" style="margin-bottom: 70px;">
+            <div class="sub-style">
+                <h5 class="sub-title text-primary px-3">Our Metros</h5>
+            </div>
+            <h1 class="display-5 mb-4">Empowering Your Commute Efficiently</h1>
+            <p class="mb-0">Our metros provide fast, reliable, and eco-friendly travel options for daily commuters. Experience the convenience of frequent and seamless connections, with modern facilities designed to make your journey comfortable. Explore the metro lines that best suit your needs and travel with ease!</p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 text-center">
+            {% for conf in list1 %}
+            <div class="col">
+                <div class="country-item">
+                    <div class="rounded overflow-hidden">
+                        <img src="{{conf.image.url}}" class="img-fluid" style="width: 500px; height: 300px;" alt="Image">
+                    </div>
+                    
+                    <div class="country-flag">
+                        <img src="{% static 'img/tunis.jpg' %}" class="img-fluid rounded-circle" alt="Image">
+                    </div>
+                    <div class="country-name">
+                        <a href="#" class="text-white fs-4"><b>NUMBER:</b> {{ conf.numero_metro }}</a>
+                        <a href="#" class="text-white fs-4"><b>TIME:</b> {{ conf.time }}</a>
+                        <a href="#" class="text-white fs-4"><b></b> {{ conf.departure_station.nom_station  }}--->{{conf.arrival_station.nom_station }}</a>
+                    
+                        <a href="#" class="text-white fs-4">{{ conf..message }}</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <br><br>
+        <div class="container-fluid country overflow-hidden py-5">
+            <div class="container py-5">
+                <div class="section-title text-center wow fadeInUp" data-wow-delay="0.1s" style="margin-bottom: 70px;">
+                    <div class="sub-style">
+                        <h5 class="sub-title text-primary px-3">Our Metros</h5>
+                    </div>
+                    
+                </div>
+                <form method="get" action="{% url 'metro_list' %}" class="mb-4">
+                    <div class="d-flex align-items-center">
+                        <input type="text" name="search" value="{{ search_query }}" placeholder="Enter metro number to search" class="form-control me-2">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                    
+                    
+                </form>
+                <table class="table table-hover">
+                    <thead style="font-weight: bold; color: black;">
+                        <tr>
+                            <td scope="col">NUMBER</td>
+                            <td scope="col">TIME</td>
+                            <td scope="col">DEPARTURE STATION</td>
+                            <td scope="col">ARRIVAL STATION</td>
+                            <td scope="col">MESSAGE</td>
+                            <td scope="col">ACTIONS</td>
+                        </tr>
+                    </thead>
+                    <tbody style="color: black;">
+                        {% for metro in list %}
+                        <tr>
+                            <td scope="row">{{ metro.numero_metro }}</td>
+                            <td>{{ metro.time }}</td>
+                            <td>{{ metro.departure_station.nom_station }}</td>
+                            <td>{{ metro.arrival_station.nom_station }}</td>
+                            <td>{{ metro.message }}</td>
+                            <td>
+                                <!-- Bouton pour évaluer le métro -->
+                                <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="{% url 'rate_metro' metro.id %}">
+                                    Rate
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                
+                <!-- Bouton pour accéder à jeuserpent.html -->
+                
+                </a>
+             
+            
+            
+        </div>
+    </div>
+</div>
+    </div>
+    <div class="col-12 text-center">
+        <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="{% url 'client:accueil' %}">Return to Main</a>
+        <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s"  href="{% url 'games' %}">Enjoy your Journey</a>
+    </div>
+    <br><br>
+</div>
+
+<script>
+    // Smooth scroll to top function
+    document.getElementById("backToTop").addEventListener("click", function (event) {
+        event.preventDefault(); // Prevent the default anchor behavior
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth" // Enables smooth scrolling
+        });
+    });
+</script>
+
+{% endblock %}
