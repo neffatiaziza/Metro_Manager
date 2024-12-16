@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Header Start -->
+<div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Subscriptions</h3>
+        <ol class="breadcrumb justify-content-center text-white mb-0 wow fadeInDown" data-wow-delay="0.3s">
+            <li class="breadcrumb-item"><a href="#" class="text-white">Home</a></li>
+            <li class="breadcrumb-item"><a href="#" class="text-white">Pages</a></li>
+            <li class="breadcrumb-item active text-secondary">Subscriptions</li>
+        </ol>
+    </div>
+</div>
+<!-- Header End -->
+
+
+<!-- Subscription Start -->
+<div class="container-fluid contact overflow-hidden py-5">
+    <div class="container py-5">
+        <div class="row g-5 mb-5">
+            <div class="col-lg-6 wow fadeInLeft" id="DesignSection" data-wow-delay="0.1s">
+                <div class="service-img">
+                    <img src="{{ Subscription.program.url }}" class="img-fluid w-100 rounded" alt="Image">
+                </div>
+                <div class="d-flex align-items-center pt-3">
+                    <div class="me-4">
+                        <div class="bg-light d-flex align-items-center justify-content-center"
+                            style="width: 90px; height: 90px; border-radius: 10px;"><i
+                                class="fas fa-share fa-3x text-primary"></i></div>
+                    </div>
+                    <div class="d-flex">
+                        <a class="btn btn-secondary border-secondary me-2 p-0" href="">facebook <i
+                                class="fas fa-chevron-circle-right"></i></a>
+                        <a class="btn btn-secondary border-secondary mx-2 p-0" href="">twitter <i
+                                class="fas fa-chevron-circle-right"></i></a>
+                        <a class="btn btn-secondary border-secondary mx-2 p-0" href="">instagram <i
+                                class="fas fa-chevron-circle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeInRight" id="detailsSection" data-wow-delay="0.3">
+                <div class="sub-style">
+                    <h5 class="sub-title text-primary pe-3">The Details</h5>
+                </div>
+                <h1 class="display-5 mb-4">{{ Subscription.title }}</h1>
+                <p class="mb-5">{{ Subscription.statut_abonnement }} . For further information, please <a
+                        class="text-primary fw-bold" href="#">contact us</a>.</p>
+                <div class="d-flex border-bottom mb-4 pb-4">
+                    <i class="fas fa-id-card fa-4x text-primary bg-light p-3 rounded"></i>
+                    <div class="ps-3">
+                        <h5>Membership Category</h5>
+                        <p>{{ Subscription.type_abonnement|capfirst }} : {{ Subscription.duree_abonnement }} Days</p>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-xl-6">
+                        <div class="d-flex">
+                            <i class="fas fa-money-bill-wave fa-3x text-primary"></i>
+                            <div class="ps-3">
+                                <h5 class="mb-3">Pricing Details</h5>
+                                <div class="mb-3">
+                                    <h6 class="mb-0">Price:</h6>
+                                    <a href="#" class="fs-5 text-primary"><sup>$</sup>
+                                        {{ Subscription.prix_abonnement }}</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex">
+                            <i class="fas fa-balance-scale fa-3x text-primary"></i>
+                            <div class="ps-3">
+                                <h5 class="mb-3">Evaluation</h5>
+                                <div class="mb-3">
+                                    <h6 class="mb-0">Rating:</h6>
+                                    <a href="#" class="fs-5 text-primary">
+                                        <div class="d-flex justify-content-end" style="margin-top: 10px;">
+                                            {% if Crate %}
+                                            {% for num in rating %}
+                                            <i class="fas fa-star text-secondary"></i>
+                                            {% endfor %}
+                                            {% if add_half %}
+                                            <i class="fas fa-star-half-alt text-secondary"></i>
+                                            {% endif %}
+                                            {% else %}
+                                            <i class="fas fa-star-half-alt text-secondary"></i>
+                                            {% endif %}
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6">
+                        <div class="d-flex">
+                            <i class="fas fa-clone fa-3x text-primary"></i>
+                            <div class="ps-3">
+                                <h5 class="mb-3">Timeframe</h5>
+                                <div class="mb-3">
+                                    <h6 class="mb-0">Date of Creation:</h6>
+                                    <a href="#" class="fs-5 text-primary">{{ Subscription.created_at }}</a>
+                                </div>
+                                <div class="mb-3">
+                                    <h6 class="mb-0">Expiration Date:</h6>
+                                    <a href="#" class="fs-5 text-primary">{{ Subscription.ends_at }}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        {% if not Status %}
+                        <form method="post" action="{% url 'acheter_registrations' Subscription.id %}">
+                            {% csrf_token %}
+                            <button class="btn btn-primary w-100 py-3" type="submit" data-bs-toggle="modal"
+                                data-bs-target="#MailingModal">Proceed to Checkout</button>
+
+                            <!-- Notification Modal -->
+                            <div class="modal fade" id="MailingModal" tabindex="-1" aria-labelledby="MailingModalLabel"
+                                aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="MailingModalLabel">Confirmation Email Sent</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="alert alert-success" role="alert">
+                                                <strong>Thank you!</strong> Your subscription purchase was successful. A
+                                                confirmation email has been sent to your registered email address.
+                                                Please check your inbox for details about your subscription.
+                                                <br><br>
+                                                If you do not receive the email within a few minutes, please check your
+                                                spam or junk folder. For further assistance, contact our support team at
+                                                <a href="mailto:support@metroapp.com"
+                                                    class="text-primary fw-bold">support@metroapp.com</a>.
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary"
+                                                data-bs-dismiss="modal">Close</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        {% else %}
+                        <div class="d-flex">
+                            <button class="btn btn-primary w-50 py-3" id="ProceedCheckout" data-bs-toggle="modal"
+                                data-bs-target="#errorModal">Proceed to Checkout</button>
+                            <button class="btn btn-primary w-50 py-3 ms-2" id="rateButton">Rate it</button>
+                        </div>
+
+
+                        <!-- Error Modal -->
+                        <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel"
+                            aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="errorModalLabel">Subscription Error</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="alert alert-danger" role="alert">
+                                            <strong>Oops!</strong> It seems that you have already purchased this
+                                            subscription. You cannot purchase it again. If you want to make changes to
+                                            your subscription or renew it, please visit your <a
+                                                class="text-primary fw-bold" href="#">subscription management page.</a>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--End Of Error Modal -->
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <!-- Rate Section start -->
+            <div class="col-lg-6 wow fadeInRight" id="RateSection" data-wow-delay="0.3" style="display: none;">
+                <div class="sub-style">
+                    <h5 class="sub-title text-primary pe-3">We Value Your Feedback</h5>
+                </div>
+                <h1 class="display-5 mb-4">Rate Your Experience</h1>
+                <p class="mb-3">We invite you to take a moment to share your valuable feedback by rating your
+                    experience. Your insights help us improve and better serve you, ensuring that we meet your
+                    expectations and maintain the highest standards of professionalism !</p>
+                <form method="post" action="{% url 'rate_registrations' Subscription.id %}">
+                    {% csrf_token %}
+                    <div class="row g-4">
+                        <div class="row g-4">
+                            <div class="d-flex mb-4 pb-4">
+                                <i class="fas fa-fire fa-4x text-primary bg-light p-3 rounded"></i>
+                                <div class="ps-3">
+                                    <h5>Rating</h5>
+                                    <div class="star-rating" id="starRating" style="font-size: 3rem;">
+                                        <i class="fas fa-star" data-value="1"></i>
+                                        <i class="fas fa-star" data-value="2"></i>
+                                        <i class="fas fa-star" data-value="3"></i>
+                                        <i class="fas fa-star" data-value="4"></i>
+                                        <i class="fas fa-star" data-value="5"></i>
+                                    </div>
+                                    <span id="selectedRating" style="display: none;">0</span>
+                                    <input type="hidden" name="rating" id="ratingValue" value="0">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <textarea class="form-control" placeholder="Leave a message here" id="description"
+                                        name="description" style="height: 160px"></textarea>
+                                    <label for="message">Your feedback/message</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="d-flex">
+                                    <button class="btn btn-primary w-50 py-3" id="proceedRate"
+                                        type="submit">Proceed</button>
+                                    <a href="{% url 'detail_registrations' Subscription.id %}"
+                                        class="btn btn-primary w-50 py-3 ms-3" id="returnButton">Return</a>
+                                    <!-- Added ms-3 for spacing -->
+                                </div>
+                            </div>
+                        </div>
+                </form>
+            </div>
+            <!-- Rate Section end-->
+        </div>
+    </div>
+</div>
+</div>
+<div class="container-fluid training bg-light overflow-hidden py-5">
+    <div class="container py-5">
+        <div class="section-title text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="sub-style">
+                <h5 class="sub-title text-primary px-3">OTHER SUBSCRIPTIONS</h5>
+            </div>
+            <h1 class="display-5 mb-4">Dive Deeper Into Our Subscription Offerings</h1>
+            <p class="mb-0">Explore our diverse subscription offerings designed to meet your unique needs and
+                preferences. Dive deeper into our plans to discover exclusive benefits and features that can enhance
+                your experience and satisfaction!</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            {% for Sub in Other_abs %}
+            <div class="col-lg-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="training-item">
+                    <div class="training-inner">
+                        <img src="{{ Sub.program.url }}" class="img-fluid w-100 rounded" alt="Image"
+                            style="height: 313.19px;">
+                        <div class="training-title-name">
+                            <a href="#" class="h4 text-white mb-0">{{ Sub.first_part }}</a>
+                            <a href="#" class="h4 text-white mb-0">{{ Sub.rest }}</a>
+                        </div>
+                    </div>
+                    <div class="training-content bg-secondary rounded-bottom p-4">
+                        <a href="#">
+                            <h4 class="text-white">{{ Sub.title }}</h4>
+                        </a>
+                        <p class="text-white-50">{{ Sub.statut_abonnement|slice:":79" }}...</p>
+                        <a class="btn btn-secondary rounded-pill text-white p-0"
+                            href="{% url 'detail_registrations' Sub.id %}">Read More <i
+                                class="fa fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="row g-4 text-center">
+        <div class="col-12">
+            <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s"
+                href="{% url 'list_registrations' %}">More Subscriptions</a>
+        </div>
+    </div>
+</div>
+
+<!-- Subscription End -->
+
+<!-- Script -->
+<script>
+    document.getElementById("rateButton").addEventListener("click", function () {
+        var designSection = document.getElementById("DesignSection");
+        var detailsSection = document.getElementById("detailsSection");
+        var rateSection = document.getElementById("RateSection");
+        var ProceedCheckout = document.getElementById("ProceedCheckout");
+        var rateButton = document.getElementById("rateButton");
+        rateButton.style.display = "none";
+        ProceedCheckout.style.display = "none";
+        designSection.style.display = "none";
+        detailsSection.classList.remove("wow", "fadeInRight");
+        detailsSection.classList.add("col-lg-6", "wow", "fadeInLeft");
+        rateSection.style.display = "block";
+        new WOW().init();
+    });
+    const stars = document.querySelectorAll("#starRating i");
+    const selectedRating = document.getElementById("selectedRating");
+    const ratingValueInput = document.getElementById('ratingValue');
+
+    stars.forEach(star => {
+        star.addEventListener("click", () => {
+            const rating = star.getAttribute("data-value");
+            selectedRating.textContent = rating;
+            ratingValueInput.value = rating;
+
+
+            stars.forEach(s => {
+                s.classList.remove("text-secondary");
+            });
+            for (let i = 0; i < rating; i++) {
+                stars[i].classList.add("text-secondary");
+            }
+        });
+    });
+</script>
+{% endblock %}

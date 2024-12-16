@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">Détails du Trajet</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4 class="text-secondary">Informations du Trajet</h4>
+                            <hr>
+                            <p><strong>Ligne de Trajet:</strong> {{ trajet.ligne_trajet }}</p>
+                            <p><strong>Statut:</strong> 
+                                <span class="badge 
+                                    {% if trajet.statut_trajet == 'PLANIFIE' %}bg-info
+                                    {% elif trajet.statut_trajet == 'EN_COURS' %}bg-warning
+                                    {% elif trajet.statut_trajet == 'TERMINE' %}bg-success
+                                    {% else %}bg-danger{% endif %}">
+                                    {{ trajet.get_statut_trajet_display }}
+                                </span>
+                            </p>
+                            <p><strong>Date du Trajet:</strong> {{ trajet.date_trajet|date:"d M Y" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-secondary">Stations</h4>
+                            <hr>
+                            <p><strong>Départ:</strong> 
+                                {{ trajet.station_depart.nom_station }} 
+                                ({{ trajet.station_depart.emplacement }})
+                            </p>
+                            <p><strong>Arrivée:</strong> 
+                                {{ trajet.station_arrivee.nom_station }} 
+                                ({{ trajet.station_arrivee.emplacement }})
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <h4 class="text-secondary">Détails Supplémentaires</h4>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <p><strong>Durée:</strong> 
+                                        {% if trajet.duree_trajet %}
+                                            {{ trajet.duree_trajet }} minutes
+                                        {% else %}Non spécifiée{% endif %}
+                                    </p>
+                                </div>
+                                <div class="col-md-4">
+                                    <p><strong>Prix:</strong> 
+                                        {% if trajet.prix_trajet %}
+                                            {{ trajet.prix_trajet|floatformat:2 }} DT
+                                        {% else %}Non spécifié{% endif %}
+                                    </p>
+                                </div>
+                                <div class="col-md-4">
+                                    <p><strong>Distance Estimée:</strong> 
+                                        {% if distance %}
+                                            {{ distance }} km
+                                        {% else %}Non calculée{% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'liste_trajets' %}" class="btn btn-secondary">
+                        <i class="fas fa-list"></i> Liste des Trajets
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<!-- Header Start -->
+<div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">My Purchases</h3>
+        <ol class="breadcrumb justify-content-center text-white mb-0 wow fadeInDown" data-wow-delay="0.3s">
+            <li class="breadcrumb-item"><a href="#" class="text-white">Home</a></li>
+            <li class="breadcrumb-item"><a href="#" class="text-white">Pages</a></li>
+            <li class="breadcrumb-item active text-secondary">Subscriptions</li>
+        </ol>
+    </div>
+</div>
+<!-- Header End -->
+
+<!-- Contact Start -->
+<div class="container-fluid contact overflow-hidden py-5">
+    <div class="container py-5">
+        <div class="office pt-5">
+            <div class="section-title text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="sub-style">
+                    <h5 class="sub-title text-primary px-3">My Subscriptions</h5>
+                </div>
+                <h1 class="display-5 mb-4">Explore Your Current Subscriptions</h1>
+                <p class="mb-0">Explore and manage all your active subscriptions seamlessly. Stay updated with your personalized services, tailored to meet your needs and preferences !</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                {% for achat in Achats %}
+                <div class="col-md-6 col-lg-6 col-xl-6 wow fadeInUp" data-wow-delay="0.1s"> <!-- Adjust column size to 6 for 2 per row -->
+                    <div class="office-item p-5"> <!-- Increased padding for larger items -->
+                        <div class="office-img mb-4">
+                            <img src="{{ achat.Qr_achat.url }}" class="img-fluid w-100 rounded" alt="">
+                        </div>
+                        <div class="office-content d-flex flex-column">
+                            <a href="{% url 'detail_registrations' achat.abonnement.id %}" class="text-secondary fs-5 mb-2">{{ achat.abonnement.title }}</a>
+                            <h4 class="mb-2">{{ achat.abonnement.type_abonnement }}</h4>
+                            <p class="mb-0">{{ achat.abonnement.statut_abonnement|slice:":65" }} ...</p>
+                        </div>
+                        <div class="row g-3 mt-3 justify-content-center">
+                            <div class="col-xl-12 text-center">
+                                <div class="d-flex justify-content-center align-items-center">
+                                    <i class="fas fa-clock text-danger fa-3x"></i>
+                                    <div class="ps-3">
+                                        <h5 class="mb-3">Subscription Schedule</h5>
+                                        <div class="mb-3">
+                                            {% if achat.du_expiration > 0 %}
+                                                <h6 class="mb-0 d-inline">Days Until Expiry:</h6>
+                                                <a href="#" class="fs-5 text-primary">{{ achat.du_expiration }} Day</a>
+                                            {% else %}
+                                                <h6 class="mb-0 d-inline">Inactive Subscription</h6>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>           
+                        <form method="post" action="{% url 'update_purchases' achat.id %}">
+                            {% csrf_token %}             
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="customCheck1" name="renouvellement_auto"
+                                {% if achat.renouvellement_auto %} checked {% endif %}>
+                            <label class="form-check-label" for="customCheck1">
+                            Auto Renewal
+                            </label>
+                        </div>                        
+                        <div class="row g-4 text-center mt-3">
+                            <div class="col-12 d-flex justify-content-center">
+                                    <button class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp mx-2" data-wow-delay="0.1s"
+                                            type="submit"><i class="fas fa-wrench"></i></button>
+                                </form>
+                                <form method="post" action="{% url 'delete_purchases' achat.id %}">
+                                    {% csrf_token %}
+                                    <button class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp mx-2" data-wow-delay="0.1s"
+                                            type="submit"><i class="fas fa-trash-alt"></i></button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="d-flex justify-content-center mt-4">
+                    {% if page_obj.paginator.num_pages > 1 %} 
+                        <ul class="pagination" id="pagination">
+                            <li class="page-item mx-2">
+                                <a class="btn btn-primary border-secondary rounded-pill py-3 px-5" 
+                                   href="?page={% if page_obj.has_previous %}{{ page_obj.previous_page_number }}{% else %}{{ page_obj.paginator.num_pages }}{% endif %}">
+                                    <i class="fas fa-arrow-left"></i>
+                                </a>
+                            </li>
+                            <li class="page-item mx-2">
+                                <a class="btn btn-primary border-secondary rounded-pill py-3 px-5" 
+                                   href="?page={% if page_obj.has_next %}{{ page_obj.next_page_number }}{% else %}1{% endif %}">
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+                <div class="col-12 pt-5 wow zoomIn" data-wow-delay="0.1s">
+                    <div class="rounded h-100">
+                        <iframe class="rounded w-100" 
+                        style="height: 500px;" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387191.33750346623!2d-73.97968099999999!3d40.6974881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sbd!4v1694259649153!5m2!1sen!2sbd" 
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-12">
+                <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s"
+                    href="{% url 'list_registrations' %}">View Subscriptions</a>
+            </div>
+        </div>  
+    </div>
+</div>
+<!-- Contact End -->
+              
+{% endblock %}

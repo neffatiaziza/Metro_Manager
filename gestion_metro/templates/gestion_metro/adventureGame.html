@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventure dans le Métro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .game-container {
+      margin: 50px auto;
+      max-width: 600px;
+    }
+    
+    #game-area {
+      width: 300px;
+      height: 300px;
+      margin: 20px auto;
+      border: 2px solid #333;
+      position: relative;
+      background-color: #e6e6e6;
+      overflow: hidden;
+    }
+
+    .station {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: blue; /* Station bleue */
+      position: absolute;
+      cursor: pointer;
+    }
+
+    .metro {
+      font-size: 30px;
+      position: absolute;
+      cursor: pointer;
+      color: red; /* Métro rouge */
+    }
+
+    #score {
+      font-size: 20px;
+      margin: 10px;
+    }
+
+    #start-btn {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #start-btn:hover {
+      background-color: #0056b3;
+    }
+
+    #timer {
+      font-size: 20px;
+      margin: 10px;
+      color: #d9534f;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>Aventure dans le Métro</h1>
+    <p id="instructions">Guide la personne à travers le labyrinthe pour atteindre la station !</p>
+    <div id="game-area"></div>
+    <p id="score">Score : 0</p>
+    <p id="timer">Temps restant : 60s</p>
+    <button id="start-btn">Démarrer le jeu</button>
+  </div>
+
+  <script>
+    const gameArea = document.getElementById('game-area');
+    const startBtn = document.getElementById('start-btn');
+    const scoreDisplay = document.getElementById('score');
+    const timerDisplay = document.getElementById('timer');
+
+    let score = 0;
+    let metroPosX = 5; // Position initiale du métro
+    let metroPosY = 5;
+    let gameInterval;
+    let isPlaying = false;
+    let timeRemaining = 60;
+    
+    const tileSize = 30;
+
+    // Créer une station de métro (cercle bleu)
+    function createStation(x, y) {
+      const station = document.createElement('div');
+      station.classList.add('station');
+      station.style.left = `${x * tileSize}px`;
+      station.style.top = `${y * tileSize}px`;
+      gameArea.appendChild(station);
+    }
+
+    // Créer la personne (icône Font Awesome)
+    function createMetro() {
+      const metro = document.createElement('i');
+      metro.classList.add('fas', 'fa-user', 'metro');
+      metro.style.left = `${metroPosX * tileSize}px`;
+      metro.style.top = `${metroPosY * tileSize}px`;
+      gameArea.appendChild(metro);
+    }
+
+    // Déplacer la personne avec les touches du clavier
+    function moveMetro(e) {
+      if (!isPlaying) return;
+
+      if (e.key === 'ArrowUp' && metroPosY > 0) metroPosY--;
+      if (e.key === 'ArrowDown' && metroPosY < 9) metroPosY++;
+      if (e.key === 'ArrowLeft' && metroPosX > 0) metroPosX--;
+      if (e.key === 'ArrowRight' && metroPosX < 9) metroPosX++;
+
+      updateMetroPosition();
+    }
+
+    // Mettre à jour la position de la personne
+    function updateMetroPosition() {
+      const metro = document.querySelector('.metro');
+      metro.style.left = `${metroPosX * tileSize}px`;
+      metro.style.top = `${metroPosY * tileSize}px`;
+
+      // Vérifier si la personne atteint une station
+      const stations = document.querySelectorAll('.station');
+      stations.forEach(station => {
+        const stationX = parseInt(station.style.left) / tileSize;
+        const stationY = parseInt(station.style.top) / tileSize;
+
+        if (metroPosX === stationX && metroPosY === stationY) {
+          score++;
+          scoreDisplay.textContent = `Score : ${score}`;
+          gameArea.innerHTML = ''; // Clear the game area
+          createMetro();
+          spawnStations(); // Spawn new stations
+        }
+      });
+    }
+
+    // Réinitialiser le jeu
+    function resetGame() {
+      metroPosX = Math.floor(Math.random() * 10);
+      metroPosY = Math.floor(Math.random() * 10);
+      gameArea.innerHTML = '';
+      createMetro();
+      spawnStations();
+      timeRemaining = 60;
+      timerDisplay.textContent = `Temps restant : ${timeRemaining}s`;
+    }
+
+    // Créer des stations de manière aléatoire
+    function spawnStations() {
+      const numberOfStations = 3;
+      for (let i = 0; i < numberOfStations; i++) {
+        const randomX = Math.floor(Math.random() * 10);
+        const randomY = Math.floor(Math.random() * 10);
+        createStation(randomX, randomY);
+      }
+    }
+
+    // Décompte du temps
+    function countdownTimer() {
+      if (timeRemaining > 0) {
+        timeRemaining--;
+        timerDisplay.textContent = `Temps restant : ${timeRemaining}s`;
+      } else {
+        endGame();
+      }
+    }
+
+    // Fin du jeu
+    function endGame() {
+      isPlaying = false;
+      startBtn.textContent = 'Démarrer le jeu';
+      alert(`Temps écoulé ! Votre score est : ${score}`);
+    }
+
+    // Démarrer le jeu
+    function startGame() {
+      if (isPlaying) return;
+
+      score = 0;
+      scoreDisplay.textContent = `Score : ${score}`;
+      isPlaying = true;
+      startBtn.textContent = 'En cours...';
+
+      // Créer la station et la personne
+      resetGame();
+
+      window.addEventListener('keydown', moveMetro);
+
+      // Démarrer le décompte du temps
+      gameInterval = setInterval(countdownTimer, 1000);
+    }
+
+    // Écouteur pour le bouton "Démarrer"
+    startBtn.addEventListener('click', startGame);
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "admin/change_list.html" %}
+
+{% block content %}
+  <!-- Formulaire pour filtrer par date sans label, juste le sélecteur et le bouton -->
+  <form method="get">
+    <div class="form-row">
+        <select name="date_filter" id="date_filter" class="select2" onchange="this.form.submit()" style="display:none">
+            <option value="none" {% if date_filter == 'none' %}selected{% endif %}>Aucun filtre</option>
+            <option value="today" {% if date_filter == 'today' %}selected{% endif %}>Aujourd'hui</option>
+            <option value="past_7_days" {% if date_filter == 'past_7_days' %}selected{% endif %}>7 derniers jours</option>
+        </select>
+    </div>
+</form>
+  <!-- Afficher le tableau des clients -->
+  {{ block.super }}
+
+  <!-- Section pour afficher le graphique -->
+  <div class="module">
+    <h2>Statistiques : Clients ajoutés par jour</h2>
+    <!-- Affichage du graphique -->
+    <div id="chart"></div>
+  </div>
+
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <script type="text/javascript">
+    // Charger les données du graphique depuis Django
+    var graphData = {{ clients_chart|safe }};
+    // Créer le graphique avec Plotly
+    Plotly.newPlot('chart', graphData.data, graphData.layout);
+  </script>
+
+{% endblock %}

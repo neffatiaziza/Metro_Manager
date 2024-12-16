@@ -1,0 +1,34 @@
+<style>
+    .rating-stars {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-start;
+        margin: 10px 0;
+    }
+    
+    .rating-stars input[type="radio"] {
+        display: none;
+    }
+    
+    .rating-stars label {
+        font-size: 2rem;
+        color: #ccc;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    .rating-stars label:hover,
+    .rating-stars label:hover ~ label,
+    .rating-stars input[type="radio"]:checked ~ label {
+        color: #FFD700; /* Couleur or pour les étoiles sélectionnées */
+    }
+</style>
+<div class="rating-stars">
+    {% for group, options, index in widget.optgroups %}
+        {% for option in options %}
+            <input type="radio" id="star{{ option.value }}" name="{{ widget.name }}" value="{{ option.value }}"
+                   {% if option.value == widget.value %}checked{% endif %}>
+            <label for="star{{ option.value }}" class="star">&#9733;</label>
+        {% endfor %}
+    {% endfor %}
+</div>
